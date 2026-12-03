@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Aura Tiers</title>
+  <style>
+    :root {
+      --bg: #05070f;
+      --panel: rgba(10, 13, 26, 0.82);
+      --line: rgba(150, 175, 255, 0.18);
+      --text: #e9eeff;
+      --muted: #8f9bc0;
+      --c: #b9c2d6;
+      --u: #6cff8f;
+      --r: #5aa8ff;
+    }
+    :root[data-theme="light"] { --bg: #05070f; }
+    html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text); overflow: hidden;
+      font: 14px/1.35 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    canvas { display: block; touch-action: none; }
+    .title { position: fixed; top: calc(14px + env(safe-area-inset-top)); left: 16px; right: 16px; pointer-events: none;
+      font-weight: 700; letter-spacing: .14em; text-transform: uppercase; font-size: 12px; color: var(--muted); }
+    .title b { color: var(--text); }
+    .ui {
+      position: fixed; left: 16px; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom));
+      display: flex; flex-direction: column; gap: 10px; padding: 12px; border-radius: 16px;
+      background: var(--panel); border: 1px solid var(--line); max-width: 860px; margin: 0 auto;
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    }
+    .tiers { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+    .tiers::-webkit-scrollbar { display: none; }
+    .tier {
+      appearance: none; cursor: pointer; flex: 0 0 auto; border-radius: 10px; padding: 8px 10px; border: 1px solid var(--line);
+      background: rgba(255,255,255,.04); color: var(--muted); font: 700 12px/1.2 system-ui, sans-serif; text-align: left; white-space: nowrap;
+    }
+    .tier span { display: block; font-size: 10px; letter-spacing: .12em; opacity: .9; margin-bottom: 2px; }
+    .tier.r-c span { color: var(--c); }
+    .tier.r-u span { color: var(--u); }
+    .tier.r-r span { color: var(--r); }
+    .tier.on { color: #fff; background: rgba(120, 150, 255, .16); }
+    .tier.r-c.on { box-shadow: inset 0 0 0 1px var(--c); }
+    .tier.r-u.on { box-shadow: inset 0 0 0 1px var(--u); background: rgba(90, 255, 140, .1); }
+    .tier.r-r.on { box-shadow: inset 0 0 0 1px var(--r); }
+    .row { display: flex; gap: 8px 16px; align-items: center; justify-content: center; flex-wrap: wrap; }
+    label { display: flex; align-items: center; gap: 8px; color: var(--muted); white-space: nowrap; }
+    label output { color: var(--text); min-width: 34px; font-variant-numeric: tabular-nums; }
+    input[type="range"] { width: 110px; accent-color: #7fa8ff; }
+    input[type="checkbox"] { accent-color: #7fa8ff; width: 16px; height: 16px; }
+    .loader { position: fixed; inset: 0; display: grid; place-items: center; pointer-events: none; color: var(--muted);
+      font: 600 12px/1.4 system-ui, sans-serif; letter-spacing: .16em; text-transform: uppercase; transition: opacity .6s; }
+    .loader.off { opacity: 0; }
+    body.clean .ui, body.clean .title, body.clean .loader { display: none; }
+    @media (max-width: 520px) { input[type="range"] { width: 84px; } .title .hint { display: none; } }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.185.1/build/three.webgpu.js",
+        "three/webgpu": "https://cdn.jsdelivr.net/npm/three@0.185.1/build/three.webgpu.js",
+        "three/tsl": "https://cdn.jsdelivr.net/npm/three@0.185.1/build/three.tsl.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.185.1/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div class="title"><b>Aura Tiers</b><span class="hint"> · glisser pour tourner, pincer pour zoomer</span></div>
+  <div class="loader" id="loader">Compilation des shaders…</div>
+  <div class="ui">
+    <div class="tiers" id="tiers"></div>
+    <div class="row">
+      <label>Intensité <input id="power" type="range" min="0.3" max="1.5" step="0.05" value="1" /><output id="powerOut">1.00</output></label>
+      <label>Vitesse <input id="speed" type="range" min="0.2" max="2" step="0.05" value="1" /><output id="speedOut">1.00</output></label>
+      <label><input id="spin" type="checkbox" /> Caméra auto</label>
+    </div>
+  </div>
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
