@@ -28,7 +28,8 @@ import {
   positionWorld,
   positionLocal,
   normalWorld,
-  uv
+  uv,
+  texture
 } from 'three/tsl';
 import { bloom } from 'three/addons/tsl/display/BloomNode.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
@@ -219,14 +220,45 @@ export function crystalMaterial({ deep = '#1b3aa8', light = '#9fd0ff', core = '#
   return m;
 }
 
-/* ---- post: bloom + grade (repo: PostProcessing.js / gradeNode.js) ------------------------ */
+/* ---- post: distortion + bloom + grade (repo: PostProcessing.js / distortionNode.js) ------ */
+
+/**
+ * Screen-space refraction, as in the repo's Event Horizon shot: proxies on
+ * LAYER_DISTORTION (invisible to the main pass) write RG = offset direction
+ * around 0.5, B = strength, A = coverage into a half-res buffer; the scene
+ * colour is then sampled through those offsets before bloom.
+ */
+export const LAYER_DISTORTION = 2;
+const distortionTarget = new THREE.RenderTarget(2, 2, {
+  type: THREE.HalfFloatType,
+  minFilter: THREE.LinearFilter,
+  magFilter: THREE.LinearFilter,
+  depthBuffer: true
+});
+distortionTarget.texture.generateMipmaps = false;
+export const uDistortion = uniform(0.05);
+let distortionUsers = 0;
+/** Tag an object (and its children) as a distortion proxy. */
+export function asDistortion(obj) {
+  obj.traverse((o) => o.layers.set(LAYER_DISTORTION));
+  distortionUsers++;
+  return obj;
+}
 
 export const pipeline = new RenderPipeline(renderer);
 pipeline.outputColorTransform = false;
 const scenePass = pass(scene, camera);
 const sceneColor = scenePass.getTextureNode('output');
-export const bloomNode = bloom(sceneColor, 0.5, 0.42, 0.92);
-const mapped = renderOutput(vec4(sceneColor.rgb.add(bloomNode.rgb), 1.0));
+const distTex = texture(distortionTarget.texture);
+const distorted = Fn(() => {
+  const baseUv = uv();
+  const d = distTex.sample(baseUv);
+  const raw = d.rg.sub(0.5).mul(2.0).mul(d.b).mul(d.a).mul(uDistortion);
+  const offset = vec2(raw.x, raw.y.negate());
+  return sceneColor.sample(clamp(baseUv.add(offset), vec2(0.0), vec2(1.0)));
+})();
+export const bloomNode = bloom(distorted, 0.5, 0.42, 0.92);
+const mapped = renderOutput(vec4(distorted.rgb.add(bloomNode.rgb), 1.0));
 export const grade = { vignette: uniform(0.55), contrast: uniform(1.06), saturation: uniform(1.08), flash: uniform(0) };
 pipeline.outputNode = Fn(() => {
   const c = mapped.rgb.toVar();
@@ -240,10 +272,56 @@ pipeline.outputNode = Fn(() => {
   return vec4(max(c, vec3(0.0)), 1.0);
 })();
 
+/* the golem occludes distortion behind it: depth-only proxies writing zero coverage */
+{
+  const occ = new MeshBasicNodeMaterial({ fog: false });
+  occ.fragmentNode = vec4(0.5, 0.5, 0.0, 0.0);
+  occ.blending = THREE.NoBlending;
+  const meshes = [];
+  golem.traverse((o) => o.isMesh && meshes.push(o));
+  for (const o of meshes) {
+    const m = new THREE.Mesh(o.geometry, occ);
+    m.layers.set(LAYER_DISTORTION);
+    m.renderOrder = -10;
+    o.add(m);
+  }
+}
+
+const _clear = new THREE.Color();
+const _dclear = new THREE.Color(0, 0, 0);
+function sizeDistortion() {
+  const w = Math.max(2, Math.floor((window.innerWidth * renderer.getPixelRatio()) / 2));
+  const h = Math.max(2, Math.floor((window.innerHeight * renderer.getPixelRatio()) / 2));
+  distortionTarget.setSize(w, h);
+}
+sizeDistortion();
+/** Distortion pre-pass, then the post pipeline. */
+export function renderFrame() {
+  const bg = scene.background;
+  const fog = scene.fog;
+  const mask = camera.layers.mask;
+  renderer.getClearColor(_clear);
+  const alpha = renderer.getClearAlpha();
+  scene.background = null;
+  scene.fog = null;
+  camera.layers.set(LAYER_DISTORTION);
+  renderer.setRenderTarget(distortionTarget);
+  renderer.setClearColor(_dclear, 0);
+  renderer.clear();
+  if (distortionUsers) renderer.render(scene, camera);
+  renderer.setRenderTarget(null);
+  renderer.setClearColor(_clear, alpha);
+  camera.layers.mask = mask;
+  scene.background = bg;
+  scene.fog = fog;
+  pipeline.render();
+}
+
 export function resize() {
   camera.aspect = window.innerWidth / window.innerHeight;
   camera.updateProjectionMatrix();
   renderer.setSize(window.innerWidth, window.innerHeight);
+  sizeDistortion();
 }
 
 export { uTime };

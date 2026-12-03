@@ -4,6 +4,7 @@ import { snoise } from '../kit/noise.js';
 import { uTime, aaLine, particleQuads, shapes, C, mulberry } from '../kit/tsl.js';
 import { G, sigil, stoneMaterial, camera } from '../core.js';
 import { boltBatch, lightningPath, billboard, flareShade, glowStripMaterial, lineStrip, TAU } from '../kit/fx.js';
+import { anamorphicFlare } from '../kit/horizon.js';
 
 /* T7 · Orage de saphir
  *   a jagged central bolt and two lightning pillars (camera-facing ribbons rebuilt
@@ -69,6 +70,13 @@ export function createSapphireStorm() {
     group.add(b);
     return b;
   });
+
+  // horizon path: anamorphic streaks across each strike point
+  for (const [x, z, w] of [[0, -1.6, 6], [-5.4, -0.6, 4.5], [5.4, -0.6, 4.5]]) {
+    const a = anamorphicFlare({ width: w, height: 0.22, core: '#f2f7ff', mid: '#3a72ff', level: G.level, intensity: 0.8 });
+    a.position.set(x, 0.35, z);
+    group.add(a);
+  }
 
   // sparks spat from the strikes
   const spark = C('#dbe7ff', 2.0);

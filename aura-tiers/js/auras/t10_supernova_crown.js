@@ -4,6 +4,7 @@ import { uTime, aaLine, particleQuads, shapes, C, arcGeo } from '../kit/tsl.js';
 import { G, sigil, crystalMaterial } from '../core.js';
 import { slashMaterial, trailMaterial } from './t01_crescent.js';
 import { bladeCrystal, billboard, flareShade, rot, TAU } from '../kit/fx.js';
+import { coreOrb, anamorphicFlare, floorVortex } from '../kit/horizon.js';
 
 /* T10 · Couronne supernova
  *   a crown of seven sapphire crystal spikes with diamond insets fans out behind
@@ -48,6 +49,13 @@ export function createSupernovaCrown() {
   const fGlow = C('#3f7dff', 1.2);
   const star = billboard([0, 0, 0.2], 10, flareShade({ core: fCore, glow: fGlow, rays: 8, level: G.level, gain: 1.0, pulse: 2.2 }));
   halo.add(star);
+  // horizon path: white-hole core orb with noisy star rays + long anamorphic streak
+  const orb = coreOrb({ scale: 3.2, core: '#ffffff', mid: '#6aa8ff', deep: '#1a3bd0', level: G.level, intensity: 1.0, rays: 0.9 });
+  orb.position.z = 0.3;
+  halo.add(orb);
+  const ana = anamorphicFlare({ width: 10, height: 0.34, core: '#f2f8ff', mid: '#3f7dff', level: G.level, intensity: 0.9 });
+  ana.position.z = 0.35;
+  halo.add(ana);
 
   // ---- concentric arcs and crescent blades ------------------------------------------------------
   const arcCol = C('#cfe2ff', 1.8);
