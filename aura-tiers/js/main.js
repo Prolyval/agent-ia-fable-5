@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { params, renderer, scene, camera, controls, pipeline, frameCamera, resize, G, auraLight, backLight, uTime, grade } from './core.js';
+import { params, renderer, scene, camera, controls, renderFrame, frameCamera, resize, G, auraLight, backLight, uTime, grade } from './core.js';
 import { createCrescent } from './auras/t01_crescent.js';
 import { createIvoryCross } from './auras/t02_ivory_cross.js';
 import { createRuinSeal } from './auras/t03_ruin_seal.js';
@@ -136,7 +136,7 @@ renderer.setAnimationLoop(() => {
     }
   }
   controls.update();
-  pipeline.render();
+  renderFrame();
   if (++frames === 3) {
     window.__ready = true;
     document.getElementById('loader')?.classList.add('off');

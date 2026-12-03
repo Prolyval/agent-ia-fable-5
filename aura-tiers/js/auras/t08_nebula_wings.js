@@ -4,6 +4,7 @@ import { snoise, fbm3, hash12 } from '../kit/noise.js';
 import { uTime, aaLine, particleQuads, shapes, C, softCap } from '../kit/tsl.js';
 import { G, sigil } from '../core.js';
 import { decalPlane, billboard, flareShade, rot, TAU } from '../kit/fx.js';
+import { floorVortex, coreOrb } from '../kit/horizon.js';
 
 /* T8 · Ailes de nébuleuse
  *   two great wings made of galaxy: feather lobes defined by a union of pointed
@@ -99,7 +100,8 @@ export function createNebulaWings() {
     )
   );
 
-  // blue swirl vortex on the floor
+  // blue swirl vortex on the floor (horizon path: ridged infall vortex + analytic swirl)
+  group.add(floorVortex({ radius: 8.5, inner: '#7f9cff', outer: '#b04dff', level: G.level, intensity: 1.6, speed: 0.7 }));
   const vxA = C('#1a3cff', 1.0);
   const vxB = C('#9fb8ff', 1.0);
   const vxP = C('#b04dff', 1.0);

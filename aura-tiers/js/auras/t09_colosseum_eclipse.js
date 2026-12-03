@@ -4,10 +4,15 @@ import { Fn, float, vec2, vec3, vec4, exp, abs, fract, floor, sin, cos, atan, le
 import { snoise, fbm3 } from '../kit/noise.js';
 import { uTime, aaLine, particleQuads, shapes, C, softCap, fresnel } from '../kit/tsl.js';
 import { G, sigil, crystalMaterial } from '../core.js';
-import { billboard, bipyramid, merge, TAU } from '../kit/fx.js';
+import { bipyramid, merge, TAU } from '../kit/fx.js';
+import { uniform } from 'three/tsl';
+import { asDistortion } from '../core.js';
+import { eventHorizonSphereMaterial, lensedHaloMaterial, accretionDiskGeometry, accretionDiskMaterial, lensDistortionMesh, infallStreaks, floorVortex, anamorphicFlare } from '../kit/horizon.js';
 
-/* T9 · Éclipse du Colisée
- *   a huge black sphere with a burning blue rim and corona hangs behind the golem;
+/* T9 · Éclipse du Colisée — built on the repo's "Event Horizon" path (kit/horizon.js)
+ *   a huge black event-horizon sphere with a razor photon ring, a gravitationally
+ *   lensed halo, a Keplerian accretion disk and screen-space lensing hangs behind
+ *   the golem, with infalling streaks and a floor infall vortex;
  *   a tilted, segmented golden ring (colosseum arches) orbits it; blue and gold
  *   crystals drift around; blue HUD rings with gold segments cover the floor. */
 
@@ -34,52 +39,48 @@ function goldMaterial() {
 
 export function createColosseumEclipse() {
   const group = new THREE.Group();
-  const C0 = new THREE.Vector3(0, 7.6, -4.6);
+  const C0 = new THREE.Vector3(0, 8.4, -7.5);
   const R = 4.3;
 
-  // ---- black sphere with blue rim ------------------------------------------------------
-  const sphMat = new MeshBasicNodeMaterial({ fog: false });
-  const rimCol = C('#3d86ff', 1.0);
-  const rimHot = C('#d6e8ff', 1.0);
-  sphMat.colorNode = Fn(() => {
-    const f = fresnel(positionWorld, normalWorld, 1.0);
-    const rim = pow(f, 5.0);
-    const n = snoise(vec3(positionWorld.mul(0.6).add(vec3(0.0, uTime.mul(0.15), 0.0)))).mul(0.5).add(0.5);
-    const surf = vec3(0.004, 0.006, 0.014).add(vec3(0.01, 0.02, 0.06).mul(n));
-    return surf.add(rimCol.mul(rim.mul(2.6))).add(rimHot.mul(pow(f, 14.0).mul(2.0))).mul(G.level.mul(0.85).add(0.15));
-  })();
-  const sphere = new THREE.Mesh(new THREE.SphereGeometry(R, 64, 48), sphMat);
-  sphere.position.copy(C0);
-  group.add(sphere);
-
-  // corona: billboard centred on the sphere; the sphere's depth hides its inner disc
-  const corA = C('#2a66ff', 1.0);
-  const corB = C('#cfe2ff', 1.0);
-  const corona = billboard([C0.x, C0.y, C0.z], 16, (puv) => {
-    const q = puv.sub(0.5).mul(16.0);
-    const r = length(q);
-    const a = atan(q.y, q.x);
-    const d = r.sub(R);
-    const streak = snoise(vec3(a.mul(3.0), uTime.mul(0.4), 1.0)).mul(0.5).add(0.5);
-    const rays = pow(snoise(vec3(a.mul(9.0), r.mul(0.3).sub(uTime.mul(0.6)), 4.0)).mul(0.5).add(0.5), 3.0);
-    const g = exp(max(d, 0.0).mul(-1.1)).mul(streak.mul(0.6).add(0.5)).add(rays.mul(exp(max(d, 0.0).mul(-0.45))).mul(0.7));
-    const thin = exp(abs(d).mul(-9.0));
-    const fade = float(1.0).sub(smoothstep(6.5, 8.0, r));
-    return vec4(softCap(corA.mul(g.mul(1.1)).add(corB.mul(thin.mul(1.6))).mul(fade).mul(step(R - 0.25, r)).mul(G.level), 2.2, 0.8), 1.0);
-  });
-  corona.renderOrder = 3;
-  group.add(corona);
+  // ---- event horizon (repo: horizon path) ----------------------------------------------
+  const hole = new THREE.Group();
+  hole.position.copy(C0);
+  group.add(hole);
+  const diskNormal = uniform(new THREE.Vector3(0, 1, 0));
+  const center = uniform(C0.clone());
+  const sphere = new THREE.Mesh(new THREE.SphereGeometry(R, 64, 48), eventHorizonSphereMaterial({ core: '#f2f8ff', mid: '#3f86ff', level: G.level.mul(0.85).add(0.15) }));
+  hole.add(sphere);
+  const halo = lensedHaloMaterial({ core: '#eef6ff', mid: '#4a90ff', outer: '#1b3fd6', radius: float(R), diskNormal, level: G.level, glow: 1.0, spin: 0.7 });
+  hole.add(halo);
+  // accretion disk in the plane of the golden ring
+  const diskFrame = new THREE.Group();
+  hole.add(diskFrame);
+  const disk = new THREE.Mesh(
+    accretionDiskGeometry(R * 1.08, R * 1.55, 28, 140),
+    accretionDiskMaterial({ core: '#f4f9ff', mid: '#58a0ff', outer: '#1636c8', center, diskNormal, level: G.level, glow: 0.95, spin: 0.9 })
+  );
+  disk.renderOrder = 7;
+  diskFrame.add(disk);
+  // gravitational lensing: refracts what is behind the hole (stars, floor, golem rim)
+  const lens = asDistortion(lensDistortionMesh({ radius: float(R), strength: float(1.0), level: G.level }));
+  hole.add(lens);
+  // anamorphic streak across the hole
+  const streak = anamorphicFlare({ width: 11, height: 0.32, core: '#f2f8ff', mid: '#3d7bff', level: G.level, intensity: 0.75 });
+  streak.position.set(0, 0, R * 0.2);
+  hole.add(streak);
+  // infalling blue and gold streaks
+  group.add(infallStreaks({ count: 22, center, colA: '#3f7dff', colB: '#ffb347', level: G.level, glow: 1.0, rMin: R * 1.5, rSpan: R * 1.1, width: 2.2, seed: 3 }));
 
   // ---- segmented gold ring -----------------------------------------------------------------
   const ring = new THREE.Group();
-  ring.position.set(0, 6.6, -2.6);
+  ring.position.copy(C0);
   ring.rotation.set(1.2, 0, 0.28);
   group.add(ring);
   const spinner = new THREE.Group();
   ring.add(spinner);
   const parts = [];
   const NSEG = 30;
-  const RR = 7.0;
+  const RR = 6.6;
   for (let i = 0; i < NSEG; i++) {
     const a = (i / NSEG) * TAU;
     const len = (TAU * RR) / NSEG - 0.22;
@@ -135,6 +136,8 @@ export function createColosseumEclipse() {
   const hB = C('#5c9bff', 1.0);
   const hW = C('#d8e8ff', 1.0);
   const hG = C('#ffbf45', 1.0);
+  // horizon floor infall vortex under the HUD
+  group.add(floorVortex({ radius: 8.5, inner: '#ffb347', outer: '#3a6dff', level: G.level, intensity: 1.3, speed: 0.6 }));
   group.add(
     sigil(9.8, (p, r, a) => {
       const blueRings = aaLine(r.sub(3.0), 0.03).add(aaLine(r.sub(4.5), 0.05)).add(aaLine(r.sub(6.2), 0.035)).add(aaLine(r.sub(7.9), 0.06)).add(aaLine(r.sub(8.6), 0.025));
@@ -156,10 +159,17 @@ export function createColosseumEclipse() {
   function update(t) {
     spinner.rotation.z = t * 0.22;
     ring.rotation.x = 1.2 + 0.05 * Math.sin(t * 0.4);
-    sphere.position.y = C0.y + 0.15 * Math.sin(t * 0.5);
+    const bob = 0.15 * Math.sin(t * 0.5);
+    hole.position.y = C0.y + bob;
+    ring.position.y = C0.y + bob;
+    center.value.set(C0.x, C0.y + bob, C0.z);
+    // the disk lies in the ring's plane: ring local +Z is the disk normal
+    ring.updateMatrixWorld();
+    diskNormal.value.set(0, 0, 1).transformDirection(ring.matrixWorld);
+    diskFrame.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), diskNormal.value);
     for (const Cr of crystals) {
       const a = Cr.a + t * Cr.sp;
-      Cr.m.position.set(Math.cos(a) * Cr.r, Cr.y + Math.sin(t * 1.1 + Cr.ph) * 0.3, Math.sin(a) * Cr.r * 0.55 - 1.5);
+      Cr.m.position.set(Math.cos(a) * Cr.r, Cr.y + Math.sin(t * 1.1 + Cr.ph) * 0.3, Math.sin(a) * Cr.r * 0.35 - 3.0);
       Cr.m.rotation.set(0.3, t * 0.9 + Cr.ph, 0.2 * Math.sin(t + Cr.ph));
     }
   }
