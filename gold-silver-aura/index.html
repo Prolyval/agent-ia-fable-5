@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Gold Silver Aura</title>
+  <style>
+    :root {
+      --bg: #0c0c10;
+      --panel: rgba(16, 16, 20, 0.8);
+      --line: rgba(255, 255, 255, 0.12);
+      --text: #f1efe9;
+      --muted: #a29e94;
+    }
+    :root[data-theme="light"] { --bg: #0c0c10; }
+    html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text); overflow: hidden;
+      font: 14px/1.35 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    canvas { display: block; touch-action: none; }
+    .title { position: fixed; top: calc(14px + env(safe-area-inset-top)); left: 16px; right: 16px; pointer-events: none;
+      font-weight: 700; letter-spacing: .14em; text-transform: uppercase; font-size: 12px; color: var(--muted); }
+    .title b { color: var(--text); }
+    .ui {
+      position: fixed; left: 16px; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom));
+      display: flex; flex-direction: column; gap: 10px; padding: 12px 14px; border-radius: 16px;
+      background: var(--panel); border: 1px solid var(--line); max-width: 560px; margin: 0 auto;
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    }
+    .row { display: flex; gap: 8px; align-items: center; justify-content: center; flex-wrap: wrap; }
+    button {
+      appearance: none; cursor: pointer; border-radius: 10px; padding: 10px 14px; font: 800 12px/1 system-ui, sans-serif;
+      letter-spacing: .1em; text-transform: uppercase; border: 1px solid var(--line); color: var(--muted);
+      background: rgba(255, 255, 255, .04); transition: background .2s, color .2s, box-shadow .2s;
+    }
+    .seg { display: flex; gap: 6px; flex: 1; min-width: 200px; }
+    .seg button { flex: 1; }
+    button[data-v="0"].on { color: #2b1800; background: linear-gradient(180deg, #fff1bf, #f2b632 55%, #b9780e); box-shadow: 0 0 16px rgba(242, 182, 50, .4); }
+    button[data-v="1"].on { color: #1b2028; background: linear-gradient(180deg, #ffffff, #c9d3e2 55%, #8794a8); box-shadow: 0 0 16px rgba(200, 215, 240, .35); }
+    #toggle { color: var(--text); background: rgba(255,255,255,.1); }
+    #toggle.off { color: #111; background: #f1efe9; }
+    label { display: flex; align-items: center; gap: 8px; color: var(--muted); white-space: nowrap; }
+    label output { color: var(--text); min-width: 34px; font-variant-numeric: tabular-nums; }
+    input[type="range"] { width: 130px; accent-color: #d9b35a; }
+    input[type="checkbox"] { accent-color: #d9b35a; width: 16px; height: 16px; }
+    body.clean .ui, body.clean .title { display: none; }
+    @media (max-width: 520px) { input[type="range"] { width: 96px; } button { padding: 10px 10px; } }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div class="title"><b>Aura</b> · Gold / Silver — glisser pour tourner, pincer pour zoomer</div>
+  <div class="ui">
+    <div class="row">
+      <div class="seg">
+        <button type="button" data-v="0">Gold</button>
+        <button type="button" data-v="1">Silver</button>
+      </div>
+      <button type="button" id="toggle">Désactiver</button>
+      <button type="button" id="surge">Surge</button>
+    </div>
+    <div class="row">
+      <label>Intensité <input id="power" type="range" min="0.3" max="1.6" step="0.05" value="1" /><output id="powerOut">1.00</output></label>
+      <label><input id="spin" type="checkbox" checked /> Caméra auto</label>
+    </div>
+  </div>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
