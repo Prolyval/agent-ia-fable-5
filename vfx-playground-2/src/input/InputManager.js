@@ -117,6 +117,30 @@ export class InputManager extends EventEmitter {
       case 'KeyY':
         this.emit('action', 'ability', 14);
         break;
+      case 'KeyU':
+        this.emit('action', 'ability', 15);
+        break;
+      case 'KeyI':
+        this.emit('action', 'ability', 16);
+        break;
+      case 'KeyO':
+        this.emit('action', 'ability', 17);
+        break;
+      case 'KeyZ':
+        this.emit('action', 'ability', 18);
+        break;
+      case 'KeyX':
+        this.emit('action', 'ability', 19);
+        break;
+      case 'KeyV':
+        this.emit('action', 'ability', 20);
+        break;
+      case 'KeyB':
+        this.emit('action', 'ability', 21);
+        break;
+      case 'KeyN':
+        this.emit('action', 'ability', 22);
+        break;
       case 'KeyM':
         this.emit('action', 'toggleShowcase');
         break;

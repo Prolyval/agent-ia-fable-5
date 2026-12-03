@@ -119,6 +119,56 @@ const PRISM = WRAP(`
   <path d="M6 54H34M66 50L94 36M66 58L94 58M66 66L94 80"/>
 `);
 
+/** 16 Raijin Descent — a forked bolt falling from a cloud. */
+const RAIJIN = WRAP(`
+  <path d="M24 30C24 20 36 14 46 20C52 10 70 12 72 26C82 26 84 40 74 42H28C20 42 18 32 24 30Z"/>
+  <path d="M52 42L40 64H54L44 90M48 70L34 78"/>
+`);
+
+/** 17 Flash Step — a speed streak ending in an X slash. */
+const FLASHSTEP = WRAP(`
+  <path d="M8 70H44M14 58H40M20 82H42"/>
+  <path d="M56 30L90 76M90 30L56 76"/>
+`);
+
+/** 18 Storm Vortex — a spiral funnel with a bolt inside. */
+const CYCLONE = WRAP(`
+  <path d="M14 22C34 14 70 14 86 22C70 30 34 30 20 36C36 44 66 42 76 48C64 56 40 54 32 62C42 68 58 66 60 74C54 80 46 82 48 90"/>
+  <path d="M56 34L48 48H58L50 60"/>
+`);
+
+/** 19 Solaris Lance — a four-point star firing a lance downward. */
+const SOLARIS = WRAP(`
+  <path d="M50 8L56 30L78 36L56 42L50 64L44 42L22 36L44 30Z"/>
+  <path d="M60 52L84 90M66 84H90M78 64L92 72"/>
+`);
+
+/** 20 Abyss Gate — a torn ring around a spiral. */
+const ABYSS = WRAP(`
+  <path d="M50 14L58 20L70 18L74 28L84 34L80 46L86 56L76 64L74 76L62 76L50 86L40 78L28 78L24 66L14 58L20 46L16 34L28 28L32 18L42 20Z"/>
+  <path d="M50 50C56 50 58 44 54 40C48 34 38 40 38 50C38 62 54 66 62 58C72 48 64 30 50 28"/>
+`);
+
+/** 21 Crimson Fissure — three cracks fanning out from a point. */
+const CRIMSON = WRAP(`
+  <path d="M50 52L44 40L52 30L46 12M50 52L64 56L70 70L86 76M50 52L36 60L32 74L16 80"/>
+  <circle cx="50" cy="52" r="5"/>
+`);
+
+/** 22 Chrono Tide — a clock face over a wave. */
+const CHRONO = WRAP(`
+  <circle cx="50" cy="36" r="24"/>
+  <path d="M50 22V36L60 42M12 78C22 70 30 70 38 78C46 86 54 86 62 78C70 70 78 70 88 78"/>
+`);
+
+/** 23 Nova Burst — an orb inside crossed orbit rings, with rays. */
+const NOVA = WRAP(`
+  <circle cx="50" cy="50" r="12"/>
+  <ellipse cx="50" cy="50" rx="34" ry="12" transform="rotate(-25 50 50)"/>
+  <ellipse cx="50" cy="50" rx="34" ry="12" transform="rotate(35 50 50)"/>
+  <path d="M50 4V14M50 86V96M4 50H14M86 50H96"/>
+`);
+
 /** Keyed by the ids in `ELEMENTS`. */
 export const ELEMENT_SIGILS = {
   ink: INK,
@@ -135,5 +185,13 @@ export const ELEMENT_SIGILS = {
   solar: SOLAR,
   venom: VENOM,
   aurora: AURORA,
-  prism: PRISM
+  prism: PRISM,
+  raijin: RAIJIN,
+  flashstep: FLASHSTEP,
+  cyclone: CYCLONE,
+  solaris: SOLARIS,
+  abyss: ABYSS,
+  crimson: CRIMSON,
+  chrono: CHRONO,
+  nova: NOVA
 };

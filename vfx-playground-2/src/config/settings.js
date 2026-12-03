@@ -655,6 +655,206 @@ export const settings = {
     colorCrystalDeep: '#1a1040'
   },
 
+  raijin: {
+    cooldown: 0.5,
+    castAnim: 'cast3',
+    zoneRadius: 5,
+    range: 18,
+    minRange: 6.5,
+    stormRadius: 6.0,
+    boltWidth: 1.0,
+    strikeHeight: 1.0,
+    flareSize: 1.0,
+    flickerRate: 14,
+    floorGlow: 1.0,
+    boltGlow: 1.0,
+    flareGlow: 1.0,
+    ringGlow: 1.0,
+    sparkGlow: 1.0,
+    aberrationStrength: 1.0,
+    lightIntensity: 0.4,
+    colorBoltCore: '#ffffff',
+    colorBoltGlow: '#2f8bff',
+    colorBoltEdge: '#6a4dff',
+    colorSpark: '#8fd0ff',
+    colorEmber: '#ff8a2a',
+    colorInk: '#05070c'
+  },
+  flashstep: {
+    cooldown: 0.5,
+    castAnim: 'cast1',
+    zoneRadius: 5,
+    range: 18,
+    minRange: 6.5,
+    dashWidth: 1.0,
+    slashSize: 1.0,
+    flareSize: 1.0,
+    freezeTime: 0.9,
+    floorGlow: 1.0,
+    dashGlow: 1.0,
+    slashGlow: 1.0,
+    flareGlow: 1.0,
+    ringGlow: 1.0,
+    aberrationStrength: 1.0,
+    lightIntensity: 0.4,
+    colorCore: '#ffffff',
+    colorDash: '#53b6ff',
+    colorDashDeep: '#2340ff',
+    colorSpark: '#a8e6ff',
+    colorEmber: '#ff9a3a',
+    colorInk: '#05070c'
+  },
+  cyclone: {
+    cooldown: 0.5,
+    castAnim: 'cast2',
+    zoneRadius: 5,
+    range: 18,
+    minRange: 6.5,
+    funnelRadius: 3.0,
+    funnelHeight: 7.0,
+    spinSpeed: 1.0,
+    flareSize: 1.0,
+    floorGlow: 1.0,
+    windGlow: 1.0,
+    boltGlow: 1.0,
+    flareGlow: 1.0,
+    ringGlow: 1.0,
+    debrisOpacity: 0.85,
+    aberrationStrength: 1.0,
+    lightIntensity: 0.4,
+    colorWindCore: '#e8f6ff',
+    colorWind: '#5cc4ff',
+    colorWindDeep: '#1d3bff',
+    colorEmber: '#ff9a3a',
+    colorDebris: '#12151d'
+  },
+
+  solaris: {
+    cooldown: 0.5,
+    castAnim: 'cast2',
+    zoneRadius: 5,
+    range: 18,
+    minRange: 6.5,
+    starHeight: 3.7,
+    eruptionHeight: 5.5,
+    lanceWidth: 1.0,
+    flareSize: 1.0,
+    floorGlow: 1.0,
+    starGlow: 1.0,
+    lanceGlow: 1.0,
+    eruptionGlow: 1.0,
+    flareGlow: 1.0,
+    ringGlow: 1.0,
+    impactFrame: 1.0,
+    aberrationStrength: 1.0,
+    lightIntensity: 0.4,
+    colorCore: '#fffaf0',
+    colorGold: '#ffc23a',
+    colorAmber: '#ff7a12',
+    colorInk: '#1a1208'
+  },
+
+  abyss: {
+    cooldown: 0.5,
+    castAnim: 'cast2',
+    zoneRadius: 5,
+    range: 18,
+    minRange: 6.5,
+    portalRadius: 3.4,
+    orbHeight: 2.7,
+    orbSize: 1.0,
+    spinSpeed: 1.0,
+    flareSize: 1.0,
+    portalGlow: 1.0,
+    orbGlow: 1.0,
+    boltGlow: 1.0,
+    flareGlow: 1.0,
+    ringGlow: 1.0,
+    impactFrame: 1.0,
+    aberrationStrength: 1.0,
+    lightIntensity: 0.4,
+    colorHot: '#f4ecff',
+    colorVoid: '#7b3dff',
+    colorDeep: '#160a40',
+    colorRim: '#c76bff',
+    colorInk: '#07040f'
+  },
+
+  crimson: {
+    cooldown: 0.5,
+    castAnim: 'cast2',
+    zoneRadius: 5,
+    range: 18,
+    minRange: 6.5,
+    fissureWidth: 1.4,
+    flareSize: 1.0,
+    crackGlow: 1.0,
+    scorchOpacity: 1.0,
+    explosionGlow: 1.0,
+    flareGlow: 1.0,
+    ringGlow: 1.0,
+    vignetteStrength: 0.5,
+    impactFrame: 1.0,
+    aberrationStrength: 1.0,
+    lightIntensity: 0.4,
+    colorCore: '#fff0d8',
+    colorRed: '#ff2a1a',
+    colorBlood: '#7a0010',
+    colorEmber: '#ff7a2a',
+    colorInk: '#0d0204'
+  },
+
+  chrono: {
+    cooldown: 0.5,
+    castAnim: 'cast2',
+    zoneRadius: 5,
+    range: 18,
+    minRange: 6.5,
+    clockHeight: 3.7,
+    clockSize: 2.8,
+    tideRadius: 5.6,
+    spinSpeed: 1.0,
+    flareSize: 1.0,
+    clockGlow: 1.0,
+    pillarGlow: 1.0,
+    waterGlow: 1.0,
+    flareGlow: 1.0,
+    ringGlow: 1.0,
+    impactFrame: 1.0,
+    aberrationStrength: 1.0,
+    lightIntensity: 0.4,
+    colorFoam: '#f0fdff',
+    colorWater: '#2fb6ff',
+    colorDeep: '#0b3b8c'
+  },
+
+  nova: {
+    cooldown: 0.5,
+    castAnim: 'cast2',
+    zoneRadius: 5,
+    range: 18,
+    minRange: 6.5,
+    orbHeight: 2.6,
+    orbSize: 1.3,
+    domeRadius: 7.0,
+    flareSize: 1.0,
+    floorGlow: 1.0,
+    orbGlow: 1.0,
+    ringGlow: 1.0,
+    boltGlow: 1.0,
+    flareGlow: 1.0,
+    domeGlow: 1.0,
+    impactFrame: 1.0,
+    aberrationStrength: 1.0,
+    lightIntensity: 0.4,
+    colorCore: '#ffffff',
+    colorNova: '#a98bff',
+    colorDeep: '#3b1fff',
+    colorSpark: '#e9e2ff',
+    colorEmber: '#ff9a3a',
+    colorInk: '#100a1c'
+  },
+
   /* ------------------------------------------------------------------ */
   /* Camera rig                                                          */
   /* ------------------------------------------------------------------ */
@@ -751,7 +951,7 @@ export const CastShape = Object.freeze({
 });
 
 /**
- * Shot ids, in slot order (keys 1..9, 0, then Q W E T Y for the five extra spells).
+ * Shot ids, in slot order (keys 1..9, 0, then Q W E T Y, U I O and Z X V B N for the extra spells).
  *
  * `AbilityManager`, the HUD, the aim controller and capture tooling all key off
  * this array.
@@ -771,7 +971,15 @@ export const ELEMENTS = [
   'solar',
   'venom',
   'aurora',
-  'prism'
+  'prism',
+  'raijin',
+  'flashstep',
+  'cyclone',
+  'solaris',
+  'abyss',
+  'crimson',
+  'chrono',
+  'nova'
 ];
 
 /**
@@ -883,6 +1091,62 @@ export const ELEMENT_META = {
     accent: '#ff7ae6',
     key: 'Y',
     hint: 'Prism Array',
+    cast: CastShape.ZONE
+  },
+  raijin: {
+    label: 'Raijin Descent',
+    accent: '#2f8bff',
+    key: 'U',
+    hint: 'Raijin Descent',
+    cast: CastShape.ZONE
+  },
+  flashstep: {
+    label: 'Flash Step',
+    accent: '#53b6ff',
+    key: 'I',
+    hint: 'Flash Step',
+    cast: CastShape.ZONE
+  },
+  cyclone: {
+    label: 'Storm Vortex',
+    accent: '#5cc4ff',
+    key: 'O',
+    hint: 'Storm Vortex',
+    cast: CastShape.ZONE
+  },
+  solaris: {
+    label: 'Solaris Lance',
+    accent: '#ffc23a',
+    key: 'Z',
+    hint: 'Solaris Lance',
+    cast: CastShape.ZONE
+  },
+  abyss: {
+    label: 'Abyss Gate',
+    accent: '#9b5cff',
+    key: 'X',
+    hint: 'Abyss Gate',
+    cast: CastShape.ZONE
+  },
+  crimson: {
+    label: 'Crimson Fissure',
+    accent: '#ff2a1a',
+    key: 'V',
+    hint: 'Crimson Fissure',
+    cast: CastShape.ZONE
+  },
+  chrono: {
+    label: 'Chrono Tide',
+    accent: '#2fb6ff',
+    key: 'B',
+    hint: 'Chrono Tide',
+    cast: CastShape.ZONE
+  },
+  nova: {
+    label: 'Nova Burst',
+    accent: '#a98bff',
+    key: 'N',
+    hint: 'Nova Burst',
     cast: CastShape.ZONE
   }
 };

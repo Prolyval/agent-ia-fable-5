@@ -39,7 +39,7 @@ export class HUD {
       </div>
 
       <div class="hud__panel hud__help">
-        <div><strong>1–9, 0, Q W E T Y</strong> — arm spell (or cast at origin in Showcase)</div>
+        <div><strong>1–9, 0, Q W E T Y, U I O, Z X V B N</strong> — arm spell (or cast at origin in Showcase)</div>
         <div><strong>Move / Left click</strong> — aim &amp; cast at enemies</div>
         <div><strong>Esc / right click</strong> — cancel armed cast</div>
         <div><strong>Right drag / Scroll</strong> — orbit &amp; zoom (Caster mode)</div>

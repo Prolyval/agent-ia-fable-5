@@ -162,11 +162,14 @@ body {
 
 .hud__abilities {
   position: absolute;
-  /* 15 slots: fill the space left of the contact card instead of centring. */
+  /* 23 slots: fill the space left of the contact card and wrap onto a
+     second row instead of shrinking the cards to slivers. */
   left: 20px;
   right: 260px;
   bottom: 22px;
   display: flex;
+  flex-wrap: wrap;
+  align-content: flex-end;
   justify-content: center;
   gap: 6px;
   pointer-events: none;
@@ -174,7 +177,7 @@ body {
 
 .ability-card {
   position: relative;
-  flex: 1 1 0;
+  flex: 1 1 58px;
   min-width: 0;
   max-width: 78px;
   pointer-events: auto;

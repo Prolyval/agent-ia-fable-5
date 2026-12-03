@@ -61,3 +61,39 @@ npm run dev
 * Additif + plusieurs couches = surexposition vite : les matériaux du kit passent par `softCapHDR`, et il vaut mieux
   commencer avec des intensités basses (0.5–1.0) puis monter.
 * Gardez la durée ≤ 6 s : le curseur de la timeline de l'éditeur va de 0 à 6.
+
+## Style « impact anime » (Raijin Descent `U`, Flash Step `I`, Storm Vortex `O`)
+
+Ces trois sorts héritent de `StormShot` et utilisent `src/materials/shots/extra/StormKit.js` :
+
+* **Éclairs** : `lightningPath()` génère un éclair (déplacement de points médians + branches) à partir d'une graine.
+  La graine vaut `floor(t × flickerRate)` : l'éclair se redessine par à-coups, comme une animation dessinée
+  « en deux images », au lieu de glisser. Ils sont dessinés par `RibbonBatch` en rubans face caméra.
+* **Traînées / entailles / vent** : `createStreakMaterial()` (lignes de vitesse qui défilent, bords déchiquetés,
+  tête blanche). `buildHelixStrip()` pour les bandes de vent en spirale.
+* **Flash étoilé** : `createFlareMaterial()` (cœur, rayons qui sautent à chaque pas, longue traînée horizontale).
+* **Onde de choc chromatique** : `createShockRingMaterial()` (R, V, B à des rayons décalés + lignes radiales).
+* **Aberration chromatique plein écran** : `this.aberration(x)` pousse `fxPost.aberration` (ajouté au réglage
+  `post.chromaticAberration` sans le modifier).
+* **Contraste** : `impactBurst()` mélange étincelles bleues, braises orange et éclats d'encre noire (particules non
+  additives) — c'est ce contraste qui donne le côté « top tier ».
+
+## Style « showcase » (Solaris `Z`, Abyss `X`, Crimson `V`, Chrono `B`, Nova `N`)
+
+Ces cinq sorts héritent de `NovaShot` (qui hérite de `StormShot`) et utilisent
+`src/materials/shots/extra/NovaKit.js`, où tous les matériaux sont procéduraux (aucune texture) :
+
+| Matériau | Ce qu'il dessine |
+| --- | --- |
+| `createPortalMaterial()` | faille au sol : bord déchiré noir + galaxie en spirale (bras, poussière, étoiles) |
+| `createClockMaterial()` | horloge magique : anneaux, 60 graduations, glyphes, bande de runes, deux aiguilles |
+| `createFissureMaterial('glow' / 'scorch')` | fissure : cœur blanc + lave, ou sol brûlé noir |
+| `createWaterVortexMaterial()` | tourbillon d'eau : bras d'écume, vaguelettes, crête qui s'éloigne |
+| `createOrbMaterial({ isVoid })` | orbe d'énergie (additif) ou orbe du vide (noir, bord coloré) |
+| `createOrbitRingMaterial()` | anneau gyroscopique en tirets « comète » |
+| `createScreenFxMaterial()` | **impact frame** collée à la caméra : lignes de vitesse radiales, vignette, flash |
+
+Helpers de `NovaShot` : `setScreen(t, { lines, vignette, flash, focus, ... })` pour l'impact frame,
+`geyser(...)` pour une fontaine de traits qui jaillit puis se résorbe, `radialStreaks(...)` pour les
+traits de vitesse qui fusent au sol. Chaque sort règle `impactFrame` dans `settings.js` : mettez-le à `0`
+si l'effet plein écran vous gêne.

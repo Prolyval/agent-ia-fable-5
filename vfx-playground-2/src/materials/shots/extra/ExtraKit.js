@@ -70,7 +70,8 @@ export const FloorMode = Object.freeze({
   FROST: 1, //   crack network + snow sparkle
   TOXIC: 2, //   bubbling blotches + drifting spores
   AURORA: 3, //  flowing coloured bands
-  PRISM: 4 //    triangle lattice + star
+  PRISM: 4, //   triangle lattice + star
+  STORM: 5 //    flickering electric cracks + scorch ring (stepped)
 });
 
 const smoothDesc = (high, low, x) => float(1.0).sub(smoothstep(low, high, x));
@@ -145,7 +146,7 @@ export function createExtraFloorMaterial(mode = FloorMode.SUN) {
       const cellF = fract(p.mul(5.0)).sub(0.5);
       const sparkSeed = hash11(dot(cell, vec2(12.9, 78.2)));
       const sparkle = step(0.93, sparkSeed)
-        .mul(smoothstep(0.2, 0.0, length(cellF)))
+        .mul(float(1.0).sub(smoothstep(0.0, 0.2, length(cellF))))
         .mul(float(0.5).add(sin(t.mul(5.0).add(sparkSeed.mul(60.0))).mul(0.5)));
       const d1 = r.sub(u.uRadius.mul(0.97)).toVar();
       const rim = exp(d1.mul(d1).negate().div(0.02));
@@ -166,7 +167,7 @@ export function createExtraFloorMaterial(mode = FloorMode.SUN) {
       const life = fract(h.mul(7.0).add(t.mul(0.35)));
       const bubR = life.mul(0.34);
       const bd = length(f.sub(vec2(h.sub(0.5).mul(0.3), h.mul(3.7).sub(floor(h.mul(3.7))).sub(0.5).mul(0.3)))).toVar();
-      const bubble = smoothstep(0.03, 0.0, abs(bd.sub(bubR))).mul(step(0.55, h)).mul(float(1.0).sub(life));
+      const bubble = float(1.0).sub(smoothstep(0.0, 0.03, abs(bd.sub(bubR)))).mul(step(0.55, h)).mul(float(1.0).sub(life));
       const d1 = r.sub(u.uRadius.mul(0.95)).toVar();
       const rim = exp(d1.mul(d1).negate().div(0.03)).mul(float(0.55).add(n.mul(0.6)));
       const m = pool.mul(0.55).add(bubble.mul(1.4)).add(rim).toVar();
@@ -201,6 +202,24 @@ export function createExtraFloorMaterial(mode = FloorMode.SUN) {
       const hue = sin(ang.mul(3.0).add(t)).mul(0.5).add(0.5);
       const m = grid.mul(smoothDesc(u.uRadius, 0.0, r)).mul(0.65).add(star.mul(0.5)).add(ring).toVar();
       total.addAssign(mix(mix(u.uColorA, u.uColorB, hue), u.uColorC, clamp(star, 0.0, 1.0)).mul(m));
+    });
+
+    /* ---- mode 5 : STORM — electric cracks that re-draw on a stepped clock ---- */
+    const wStorm = step(abs(u.uMode.sub(5.0)), 0.5);
+    If(wStorm.greaterThan(0.5), () => {
+      const stepT = floor(t.mul(14.0)).toVar();
+      const n1 = snoise(vec3(p.mul(0.75), stepT.mul(0.37))).toVar();
+      const n2 = snoise(vec3(p.mul(1.9), stepT.mul(0.53).add(5.0))).toVar();
+      const arcA = float(1.0).sub(smoothstep(0.0, 0.035, abs(n1)));
+      const arcB = float(1.0).sub(smoothstep(0.0, 0.025, abs(n2))).mul(0.7);
+      // only some of the network is lit on any given step
+      const gate = smoothstep(0.45, 0.7, snoise01(vec3(p.mul(0.35), stepT.mul(0.21).add(9.0))));
+      const arcs = max(arcA, arcB).mul(gate).mul(smoothDesc(u.uRadius, 0.0, r)).toVar();
+      const d1 = r.sub(u.uRadius.mul(0.96)).toVar();
+      const rim = exp(d1.mul(d1).negate().div(0.006)).mul(float(0.6).add(snoise01(vec3(ang.mul(6.0), stepT.mul(0.4), 1.0)).mul(0.8)));
+      const core = exp(r.mul(r).negate().div(u.uRadius.mul(u.uRadius).mul(0.05)));
+      const m = arcs.mul(1.3).add(rim.mul(0.9)).add(core.mul(0.6)).toVar();
+      total.addAssign(mix(u.uColorB, u.uColorA, clamp(arcs.add(core), 0.0, 1.0)).mul(m));
     });
 
     const out = total.mul(reveal).mul(bounds).mul(u.uIntensity).toVar();

@@ -44,6 +44,13 @@ function makeFallbackEnvTexture() {
  * property, so updating `frame.uTime.value = ...` automatically updates every
  * material that references the node without traversing the scene graph.
  */
+/**
+ * Transient post-processing boosts that spells may drive for a few frames
+ * (e.g. a chromatic-aberration punch on an impact). Added on top of
+ * `settings.post`, so the editor values are never overwritten.
+ */
+export const fxPost = { aberration: 0 };
+
 export const frame = {
   uTime: uniform(0),
   uDelta: uniform(0),

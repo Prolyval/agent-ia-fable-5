@@ -20,7 +20,7 @@ import { bloom } from 'three/addons/tsl/display/BloomNode.js';
 import { distortionNode } from './distortionNode.js';
 import { gradeNode } from './gradeNode.js';
 import { LAYER } from '../core/Layers.js';
-import { frame } from '../core/FrameUniforms.js';
+import { frame, fxPost } from '../core/FrameUniforms.js';
 import { settings } from '../config/settings.js';
 
 // The WebGL original asked for (0.5, 0.5, 0, 0) but WebGLRenderer premultiplies the
@@ -230,7 +230,7 @@ export class PostProcessing {
 
     const u = this.gradeUniforms;
     u.uTime.value = elapsed;
-    u.uAberration.value = post.enabled ? post.chromaticAberration : 0;
+    u.uAberration.value = post.enabled ? post.chromaticAberration + fxPost.aberration : 0;
     u.uVignette.value = post.enabled ? post.vignette : 0;
     u.uContrast.value = post.enabled ? post.contrast : 1;
     u.uSaturation.value = post.enabled ? post.saturation : 1;

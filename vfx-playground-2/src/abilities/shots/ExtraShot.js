@@ -3,6 +3,7 @@ import { ShotAbility } from './ShotAbility.js';
 import { DecalType } from '../../effects/GroundDecals.js';
 import { LAYER } from '../../core/Layers.js';
 import { settings } from '../../config/settings.js';
+import { fxPost } from '../../core/FrameUniforms.js';
 import { saturate, smoothstep } from '../../utils/math.js';
 
 /** Where the three training dummies stand when the real ones are not available. */
@@ -103,6 +104,7 @@ export class ExtraShot extends ShotAbility {
     this.lightB = null;
     this.ctx.runes?.reset?.();
     this.ctx.dummies?.resetAll?.();
+    fxPost.aberration = 0;
     this.clearFx();
   }
 

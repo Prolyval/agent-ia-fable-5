@@ -24,7 +24,7 @@ Freeze any frame, scrub the cast back and forth, and reshape a spell's size, glo
 
 ## The spells
 
-Press <kbd>1</kbd>–<kbd>0</kbd> (and <kbd>Q</kbd> <kbd>W</kbd> <kbd>E</kbd> <kbd>T</kbd> <kbd>Y</kbd> for the five extra spells) and the spell is cast on the rune arena, where three training dummies take the hit.
+Press <kbd>1</kbd>–<kbd>0</kbd> (and <kbd>Q</kbd> <kbd>W</kbd> <kbd>E</kbd> <kbd>T</kbd> <kbd>Y</kbd> <kbd>U</kbd> <kbd>I</kbd> <kbd>O</kbd> for the extra spells) and the spell is cast on the rune arena, where three training dummies take the hit.
 Every image here is the renderer's own output, straight from the running app.
 
 <table>
@@ -59,10 +59,10 @@ Every image here is the renderer's own output, straight from the running app.
 
 ---
 
-## Five extra spells
+## Thirteen extra spells
 
-Five more spells were added on top of the original ten, built with a small shared kit
-(`src/materials/shots/extra/ExtraKit.js` + `src/abilities/shots/ExtraShot.js`).
+Thirteen more spells were added on top of the original ten, built with a small shared kit
+(`src/materials/shots/extra/ExtraKit.js` + `src/abilities/shots/ExtraShot.js`; the anime-impact spells add `StormKit.js` + `StormShot.js`, and the five showcase spells add `NovaKit.js` + `NovaShot.js`).
 They show up in the HUD bar and in the editor like the others.
 
 | Key | Spell | What happens |
@@ -72,6 +72,14 @@ They show up in the HUD bar and in the editor like the others.
 | <kbd>E</kbd> | **Venom Bloom** | A toxic pool bubbles up, geysers erupt around and under the dummies, thorned vines lash out and a spore dome poisons the arena. |
 | <kbd>T</kbd> | **Aurora Veil** | Two layers of aurora curtains unfurl, light motes spiral up, shafts of aurora strike the dummies and a shimmering dome closes. |
 | <kbd>Y</kbd> | **Prism Array** | Six crystals orbit and beam into a giant prism that splits the light into three rainbow beams, then shatters into prismatic shards. |
+| <kbd>U</kbd> | **Raijin Descent** | Anime-style storm: static crawls over the floor, warning strikes rain down, god-bolts hit each dummy, then six bolts converge into a starburst with an anamorphic streak, a chromatic shock ring and black ink shards. |
+| <kbd>I</kbd> | **Flash Step** | Four light-speed dashes between the dummies carve X slashes; time stops, the slashes hang in the air, then all detonate at once. |
+| <kbd>O</kbd> | **Storm Vortex** | A cyclone of speed-lined wind bands with lightning inside drags the dummies in, collapses into a needle of light and bursts, raining bolts and debris. |
+| <kbd>Z</kbd> | **Solaris Lance** | A star ignites above the circle inside two gyroscope halos, fires three lances of light that each erupt in a fountain of golden streaks, then dives into the ground as a supernova with an impact frame. |
+| <kbd>X</kbd> | **Abyss Gate** | The ground tears open on a spinning galaxy with a burnt black rim; it drags everything in, spits out a void orb that collapses and detonates. |
+| <kbd>V</kbd> | **Crimson Fissure** | The frame bleeds red, three molten fissures with racing lightning rip toward the dummies, chain explosions run down them and the dummies detonate. |
+| <kbd>B</kbd> | **Chrono Tide** | A clock sigil draws itself in the sky, drops a pillar of light into a whirlpool and stops time; the clock shatters and the tide crashes outward. |
+| <kbd>N</kbd> | **Nova Burst** | An energy orb swells inside three spinning orbit rings, crushes down under converging speed lines, then goes nova: white impact frame, shock dome, floor speed-lines, bolts. |
 
 **How to build your own:** see [`docs/AJOUTER_UN_SORT.md`](docs/AJOUTER_UN_SORT.md) (in French).
 
