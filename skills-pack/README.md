@@ -12,7 +12,7 @@ cd skills-pack
 python3 -m http.server 8080   # puis http://localhost:8080
 ```
 
-Commandes : 4 boutons de compétence, **Rejouer**, **Vitesse** (0.1–2), **Boucle**.
+Commandes : 4 boutons de compétence, **Rejouer**, **Vitesse** (0.2–2), **Boucle**.
 Glisser pour tourner, molette ou pincement pour zoomer.
 URL : `?skill=0..3`, `?t=1.5` (temps figé, rendu déterministe), `&clean` (sans UI), `&cam=x,y,z&look=x,y,z`.
 
