@@ -213,6 +213,35 @@ const ROOTS_STRIKE = WRAP(`
   <path d="M30 70L22 88M44 66L44 90M58 70L66 88"/>
 `);
 
+/** 30 Storm Strike — a bolt-wrapped projectile. */
+const STORM_STRIKE = WRAP(`
+  <circle cx="72" cy="32" r="9"/>
+  <path d="M62 38L48 34L44 46L30 42L24 54L12 50"/>
+  <path d="M54 90L60 70L50 68L58 52"/>
+`);
+
+/** 31 Nebula Strike — a star trailing a wide nebula wake. */
+const NEBULA_STRIKE = WRAP(`
+  <path d="M74 22L77 30L85 33L77 36L74 44L71 36L63 33L71 30Z"/>
+  <path d="M64 40C48 52 30 50 12 64M60 30C44 30 28 22 14 26"/>
+  <path d="M30 80C40 72 60 72 70 80"/>
+`);
+
+/** 32 Eclipse Strike — a black orb inside a ring, flying. */
+const ECLIPSE_STRIKE = WRAP(`
+  <circle cx="66" cy="38" r="10"/>
+  <ellipse cx="66" cy="38" rx="7" ry="20" transform="rotate(30 66 38)"/>
+  <path d="M50 46L18 62M48 36L14 40" stroke-dasharray="6 6"/>
+  <path d="M34 84H66"/>
+`);
+
+/** 33 Crown Strike — a star core inside a ring of blades. */
+const CROWN_STRIKE = WRAP(`
+  <circle cx="62" cy="40" r="6"/>
+  <path d="M62 18V28M62 52V62M40 40H50M74 40H84M47 25L54 32M77 55L70 48M77 25L70 32M47 55L54 48"/>
+  <path d="M38 52L14 70"/>
+`);
+
 /** Keyed by the ids in `ELEMENTS`. */
 export const ELEMENT_SIGILS = {
   ink: INK,
@@ -243,5 +272,9 @@ export const ELEMENT_SIGILS = {
   nebula: NEBULA,
   colosseum: COLOSSEUM,
   supernova: SUPERNOVA,
-  rootsStrike: ROOTS_STRIKE
+  rootsStrike: ROOTS_STRIKE,
+  stormStrike: STORM_STRIKE,
+  nebulaStrike: NEBULA_STRIKE,
+  eclipseStrike: ECLIPSE_STRIKE,
+  crownStrike: CROWN_STRIKE
 };

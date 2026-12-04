@@ -30,8 +30,11 @@ import {
 } from 'three/tsl';
 import { snoise } from '../../../../shaders/tsl/noise.js';
 import { uTime, aaLine, particleQuads, shapes, C, softCap, bands, fresnel, vfxMat } from '../tsl.js';
-import { G, sigil, crystalMaterial } from '../AuraCore.js';
+import { G, crystalMaterial } from '../AuraCore.js';
 import { taperedTube, merge, TAU } from '../fx.js';
+import { bindAuraState, uGrow, crackSeal } from './common.js';
+
+export { bindAuraState };
 
 /* --------------------------------------------------------------------------
  * Spectral Roots — attack particles (aura T4)
@@ -54,18 +57,6 @@ import { taperedTube, merge, TAU } from '../fx.js';
  * ({ time, level, grow }) — set it with `bindAuraState(obj, state)`.
  * Sizes are metres (arena scale); scale the group to resize.
  * -------------------------------------------------------------------------- */
-
-/** Growth 0..1 of the erupting roots, per object. */
-const uGrow = uniform(1).onObjectUpdate(({ object }) => object?.userData?.aura?.grow ?? 1);
-
-/** Point every node of `obj` at the same per-cast state and disable culling. */
-export function bindAuraState(obj, state) {
-  obj.traverse((o) => {
-    o.userData.aura = state;
-    if (o.isMesh) o.frustumCulled = false;
-  });
-  return obj;
-}
 
 const DARK = '#1e6b06';
 const MID = '#7cff2a';
@@ -299,23 +290,19 @@ export function createRootsEruption({ radius = 0.75, height = 1.9, count = 6 } =
   group.add(new THREE.Mesh(merge([...geos, ...thorns]), mat));
 
   // cracked seal under the target (the T4 floor cracks, tightened)
-  const crackHot = C('#d9ff8a', 1.0);
-  const crackGlow = C('#56d10e', 1.0);
-  const seal = sigil(radius * 2.6, (p, r, a) => {
-    const N = 9.0;
-    const q = p.mul(3.2);
-    const rq = r.mul(3.2);
-    const w = snoise(vec3(q.mul(0.35), 2.0)).mul(0.55);
-    const aa = a.div(TAU).mul(N).add(w);
-    const len = fract(sin(floor(aa).mul(12.9898)).mul(43758.5453)).mul(2.5).add(4.0).mul(uGrow);
-    const d = fract(aa).sub(0.5).mul(rq).mul(TAU / N);
-    const taper = float(1.0).sub(smoothstep(len.mul(0.5), len, rq));
-    const main = aaLine(d, taper.mul(0.12).add(0.03)).mul(taper);
-    const ring = aaLine(r.sub(radius * 1.15), 0.025).mul(step(0.2, uGrow));
-    const pool = exp(rq.mul(rq).mul(-0.12)).mul(uGrow);
-    return crackHot.mul(main.mul(2.0).add(ring.mul(1.2))).add(crackGlow.mul(main.mul(0.8).add(pool.mul(0.45))));
-  });
+  const seal = crackSeal(radius * 2.6, { hot: C('#d9ff8a', 1.0), glow: C('#56d10e', 1.0) });
   group.add(seal);
   return { group };
 }
 
+
+/** Strike kit (see common.js). */
+export const rootsKit = {
+  palette: { light: '#9dff4a', hot: '#e9ffb0', mid: '#9cff4a', deep: '#2f9a0a', flash: '#9cff4a' },
+  trail: [
+    { name: 'roots.leaves', shape: 'LEAF', gravity: [0, -1.2, 0], drag: 1.6, turbulence: 1.1, rate: 70, burst: 46, size: 0.16, speed: 0.9, spread: 0.8, life: 1.1, spin: 6, burstSpeed: 3.2, tint: ['#9cff4a', '#e9ffb0'] },
+    { name: 'roots.spores', shape: 'SOFT', gravity: [0, 0.6, 0], drag: 1.2, turbulence: 0.8, rate: 90, burst: 60, size: 0.05, speed: 0.35, spread: 1.0, life: 0.9, spin: 0, burstSpeed: 1.6, tint: ['#e9ffb0'] }
+  ],
+  createWrap: () => createRootsWrap(),
+  createImpact: () => createRootsEruption()
+};

@@ -23,7 +23,7 @@ const LOBES = [
   [-48, 3.8, 0.8]
 ];
 
-function wingShade({ deep, purple, pink, starCol, seed }) {
+export function wingShade({ deep, purple, pink, starCol, seed }) {
   return (p0) => {
     const p = p0.add(vec2(8.0, 4.0)); // root of the wing at (-8, -4) in plane space
     let e = float(10.0);

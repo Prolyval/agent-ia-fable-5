@@ -98,17 +98,19 @@ as the golem sinks back.
 
 Each one has `scale`, `golem` (on/off), `auraGlow`, `pulseStrength`, `lightIntensity` and two colours in the editor.
 
-### Aura attack particles (monster test)
+### Aura attack particles (monster tests)
 
-Each aura gets a matching particle that wraps a monster's attacks. The first one is done:
-**Spectral Roots** (`src/materials/shots/aura/wraps/rootsWrap.js`):
+Each aura has a matching particle that wraps a monster's attacks, plus the impact it lands with
+(`src/materials/shots/aura/wraps/`). Every test bench is the same: a golem carrying the aura throws three
+wrapped attacks at the dummies (`src/abilities/shots/AuraStrikeShot.js`). Hold <kbd>Shift</kbd> with the aura's key.
 
-* `createRootsWrap()` wraps any moving attack: three thorned vines coil around its path, leaf shards and spores
-  peel off behind it, a thorny bud glows at its head (head at the origin, travel along +Z; orient it with `lookAt`);
-* `createRootsEruption()` is the hit: spectral roots erupt from the floor and close on the target over a cracked seal.
-
-<kbd>K</kbd> **Roots Strike** is the test bench: a golem throws three wrapped attacks at the dummies, roots erupt on each hit.
-
+| Key | Test | Around the attack | On impact |
+| --- | --- | --- | --- |
+| <kbd>⇧A</kbd> / <kbd>K</kbd> | **Roots Strike** | Thorned vines coil around it, leaves and spores peel off, thorny bud at the head. | Spectral roots erupt and close on the target over a cracked seal. |
+| <kbd>⇧S</kbd> | **Storm Strike** | Lightning spine, arcs jumping around it and forks lunging ahead, orbiting stone chips, flare and anamorphic streak. | A bolt falls from the sky and re-strikes, arcs crawl on the floor, blue cracks. |
+| <kbd>⇧D</kbd> | **Nebula Strike** | A ribbon of nebula full of stars, four small galaxy wings beating around a star core, feathers. | A nebula bloom swells, galaxy swirl and infall vortex on the floor, feathers drift down. |
+| <kbd>⇧F</kbd> | **Eclipse Strike** | A mini event horizon: photon ring, lensed halo, accretion disk, real lensing, infalling streaks, golden shards. | The horizon swells and implodes, a golden core bursts, a ring of gold arches runs over a HUD seal. |
+| <kbd>⇧J</kbd> | **Crown Strike** | A spinning crown of crystal blades, crescent slashes and a dashed ring around a supernova core, diamond shards. | Seven blades rain into a ring around the target, a supernova flares, a star circle burns. |
 
 **How to build your own:** see [`docs/AJOUTER_UN_SORT.md`](docs/AJOUTER_UN_SORT.md) (in French).
 

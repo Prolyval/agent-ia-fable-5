@@ -19,6 +19,10 @@ import { NebulaAuraAbility } from './shots/NebulaAuraAbility.js';
 import { EclipseAuraAbility } from './shots/EclipseAuraAbility.js';
 import { CrownAuraAbility } from './shots/CrownAuraAbility.js';
 import { RootsStrikeAbility } from './shots/RootsStrikeAbility.js';
+import { StormStrikeAbility } from './shots/StormStrikeAbility.js';
+import { NebulaStrikeAbility } from './shots/NebulaStrikeAbility.js';
+import { EclipseStrikeAbility } from './shots/EclipseStrikeAbility.js';
+import { CrownStrikeAbility } from './shots/CrownStrikeAbility.js';
 import { PrismAbility } from './shots/PrismAbility.js';
 import { RaijinAbility } from './shots/RaijinAbility.js';
 import { FlashStepAbility } from './shots/FlashStepAbility.js';
@@ -61,7 +65,11 @@ const ABILITY_TYPES = {
   nebula: NebulaAuraAbility,
   colosseum: EclipseAuraAbility,
   supernova: CrownAuraAbility,
-  rootsStrike: RootsStrikeAbility
+  rootsStrike: RootsStrikeAbility,
+  stormStrike: StormStrikeAbility,
+  nebulaStrike: NebulaStrikeAbility,
+  eclipseStrike: EclipseStrikeAbility,
+  crownStrike: CrownStrikeAbility
 };
 
 const MAX_CONCURRENT = 4;
@@ -169,7 +177,7 @@ function resolveFirstLethalTime(hits) {
  * WebGPU app always boots cleanly with zero console errors during incremental
  * migration (Phases 2–6 add two shots per run).
  */
-export const PORTED_SHOTS = new Set(['ink', 'horizon', 'tempest', 'paper', 'blades', 'eclipse', 'glitch', 'sakura', 'starfall', 'maelstrom', 'glacier', 'solar', 'venom', 'aurora', 'prism', 'raijin', 'flashstep', 'cyclone', 'solaris', 'abyss', 'crimson', 'chrono', 'nova', 'roots', 'sapphire', 'nebula', 'colosseum', 'supernova', 'rootsStrike']);
+export const PORTED_SHOTS = new Set(['ink', 'horizon', 'tempest', 'paper', 'blades', 'eclipse', 'glitch', 'sakura', 'starfall', 'maelstrom', 'glacier', 'solar', 'venom', 'aurora', 'prism', 'raijin', 'flashstep', 'cyclone', 'solaris', 'abyss', 'crimson', 'chrono', 'nova', 'roots', 'sapphire', 'nebula', 'colosseum', 'supernova', 'rootsStrike', 'stormStrike', 'nebulaStrike', 'eclipseStrike', 'crownStrike']);
 
 /**
  * Spawns, updates and recycles shot abilities.

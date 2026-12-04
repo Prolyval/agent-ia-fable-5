@@ -17,7 +17,7 @@ import { eventHorizonSphereMaterial, lensedHaloMaterial, accretionDiskGeometry, 
  *   crystals drift around; blue HUD rings with gold segments cover the floor. */
 
 /** Stylised gold: lambert ramp + moving specular glint, no env map needed. */
-function goldMaterial() {
+export function goldMaterial() {
   const m = new MeshBasicNodeMaterial({ fog: false });
   m.colorNode = Fn(() => {
     const n = normalize(normalWorld);

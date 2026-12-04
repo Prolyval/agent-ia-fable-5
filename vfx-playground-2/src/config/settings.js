@@ -931,7 +931,7 @@ export const settings = {
     colorPulse: '#bcd6ff'
   },
 
-  /* Spectral Roots attack particles on a monster (test bench), see RootsStrikeAbility.js */
+  /* Aura attack particles on a monster (test benches), see AuraStrikeShot.js */
   rootsStrike: {
     cooldown: 0.5,
     castAnim: 'cast2',
@@ -940,13 +940,77 @@ export const settings = {
     minRange: 6.5,
     wrapScale: 1.0,
     arcHeight: 1.0,
-    eruptionScale: 1.0,
+    impactScale: 1.0,
     golem: true,
     wrapGlow: 1.0,
-    leafGlow: 1.0,
-    eruptionGlow: 1.0,
+    trailGlow: 1.0,
+    impactGlow: 1.0,
     lightIntensity: 0.36,
     colorLight: '#9dff4a'
+  },
+  stormStrike: {
+    cooldown: 0.5,
+    castAnim: 'cast2',
+    zoneRadius: 5,
+    range: 18,
+    minRange: 6.5,
+    wrapScale: 1.0,
+    arcHeight: 1.0,
+    impactScale: 1.0,
+    golem: true,
+    wrapGlow: 1.0,
+    trailGlow: 1.0,
+    impactGlow: 1.0,
+    lightIntensity: 0.36,
+    colorLight: '#5a8cff'
+  },
+  nebulaStrike: {
+    cooldown: 0.5,
+    castAnim: 'cast2',
+    zoneRadius: 5,
+    range: 18,
+    minRange: 6.5,
+    wrapScale: 1.0,
+    arcHeight: 1.0,
+    impactScale: 1.0,
+    golem: true,
+    wrapGlow: 1.0,
+    trailGlow: 1.0,
+    impactGlow: 1.0,
+    lightIntensity: 0.36,
+    colorLight: '#9b6dff'
+  },
+  eclipseStrike: {
+    cooldown: 0.5,
+    castAnim: 'cast2',
+    zoneRadius: 5,
+    range: 18,
+    minRange: 6.5,
+    wrapScale: 1.0,
+    arcHeight: 1.0,
+    impactScale: 1.0,
+    golem: true,
+    wrapGlow: 1.0,
+    trailGlow: 1.0,
+    impactGlow: 1.0,
+    lightIntensity: 0.36,
+    colorLight: '#ffb84a'
+  },
+  crownStrike: {
+    cooldown: 0.5,
+    castAnim: 'cast2',
+    zoneRadius: 5,
+    range: 18,
+    minRange: 6.5,
+    wrapScale: 1.0,
+    arcHeight: 1.0,
+    impactScale: 1.0,
+    golem: true,
+    wrapGlow: 1.0,
+    trailGlow: 1.0,
+    impactGlow: 1.0,
+    lightIntensity: 0.36,
+    colorLight: '#6a9cff'
   },
 
   /* ------------------------------------------------------------------ */
@@ -1079,7 +1143,11 @@ export const ELEMENTS = [
   'nebula',
   'colosseum',
   'supernova',
-  'rootsStrike'
+  'rootsStrike',
+  'stormStrike',
+  'nebulaStrike',
+  'eclipseStrike',
+  'crownStrike'
 ];
 
 /**
@@ -1289,6 +1357,34 @@ export const ELEMENT_META = {
     accent: '#7cff2a',
     key: 'K',
     hint: 'Spectral Roots attack particles (monster test)',
+    cast: CastShape.ZONE
+  },
+  stormStrike: {
+    label: 'Storm Strike',
+    accent: '#5a8cff',
+    key: '⇧S',
+    hint: 'Sapphire Storm attack particles (monster test)',
+    cast: CastShape.ZONE
+  },
+  nebulaStrike: {
+    label: 'Nebula Strike',
+    accent: '#b06dff',
+    key: '⇧D',
+    hint: 'Nebula Wings attack particles (monster test)',
+    cast: CastShape.ZONE
+  },
+  eclipseStrike: {
+    label: 'Eclipse Strike',
+    accent: '#ffb84a',
+    key: '⇧F',
+    hint: 'Colosseum Eclipse attack particles (monster test)',
+    cast: CastShape.ZONE
+  },
+  crownStrike: {
+    label: 'Crown Strike',
+    accent: '#9cc0ff',
+    key: '⇧J',
+    hint: 'Supernova Crown attack particles (monster test)',
     cast: CastShape.ZONE
   }
 };

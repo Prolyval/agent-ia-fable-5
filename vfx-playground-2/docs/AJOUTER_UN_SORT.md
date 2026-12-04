@@ -124,17 +124,21 @@ Deux règles propres aux auras :
   ≈ 0,34). Tout ce qui est calculé dans le vertex shader (billboards Horizon, traînées, particules)
   repasse donc par `modelWorldMatrix` et multiplie ses tailles par l'échelle de l'objet.
 
-## Particules d'attaque des auras (test : Racines spectrales, touche `K`)
+## Particules d'attaque des auras (tests : `Maj` + touche de l'aura)
 
-Chaque aura aura sa particule « d'attaque » pour les monstres qui la portent. La première est
-`src/materials/shots/aura/wraps/rootsWrap.js` :
+Chaque aura a sa particule « d'attaque » pour les monstres qui la portent, dans
+`src/materials/shots/aura/wraps/` : `rootsWrap.js`, `stormWrap.js`, `nebulaWrap.js`, `eclipseWrap.js`,
+`crownWrap.js`. Chaque fichier exporte un **kit** (format décrit dans `common.js`) :
 
-* `createRootsWrap({ radius, length })` → `{ group, seed }` : à accrocher sur l'attaque (projectile, dash,
-  coup). Repère local : tête à l'origine, déplacement vers +Z. `seed` est le cristal de sève de la démo,
-  à masquer si l'attaque a déjà son propre mesh ;
-* `createRootsEruption({ radius, height })` → `{ group }` : à poser au sol sur la cible au moment de l'impact ;
-* `bindAuraState(group, state)` : chaque instance lit `state.time`, `state.level` (0..1) et `state.grow`
-  (0..1, pousse des racines) à chaque image.
+* `createWrap()` → `{ group, seed?, update?(t, state) }` : à accrocher sur l'attaque (projectile, dash, coup).
+  Repère local : tête à l'origine, déplacement vers +Z (orienter avec `group.lookAt(cible)`) ;
+* `createImpact()` → `{ group, update?(t, state) }` : à poser au sol sur la cible au moment de l'impact ;
+* `trail` : la traînée laissée en espace monde (systèmes de `ctx.particles`) ;
+* `palette` : couleurs pour lumières, flash et mannequins.
 
-`RootsStrikeAbility.js` montre l'usage complet (charge dans le poing, vol en arc, traînée de feuilles en
-espace monde via `ctx.particles`, impact).
+Chaque instance lit son état dans `object.userData.aura` (`bindAuraState(group, state)`) :
+`{ time, level }` pour l'enveloppe, `{ time, level, grow, flash, age }` pour l'impact.
+
+`AuraStrikeShot.js` est le banc de test commun (golem, 3 lancers, traînées, impacts, lumières) ;
+un test d'aura tient en 10 lignes (voir `StormStrikeAbility.js`). Touches : `Maj+A` (ou `K`), `Maj+S`,
+`Maj+D`, `Maj+F`, `Maj+J`.

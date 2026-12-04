@@ -70,6 +70,15 @@ export class InputManager extends EventEmitter {
 
     this.keys.add(event.code);
 
+    // Shift + an aura key: that aura's attack particles on a monster (test benches)
+    if (event.shiftKey) {
+      const strike = { KeyA: 28, KeyS: 29, KeyD: 30, KeyF: 31, KeyJ: 32 }[event.code];
+      if (strike !== undefined) {
+        this.emit('action', 'ability', strike);
+        return;
+      }
+    }
+
     switch (event.code) {
       // Shot slots 1..9, 0. Keep these in step with `ELEMENTS` / `ELEMENT_META`.
       case 'Digit1':
