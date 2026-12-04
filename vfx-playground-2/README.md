@@ -81,6 +81,23 @@ They show up in the HUD bar and in the editor like the others.
 | <kbd>B</kbd> | **Chrono Tide** | A clock sigil draws itself in the sky, drops a pillar of light into a whirlpool and stops time; the clock shatters and the tide crashes outward. |
 | <kbd>N</kbd> | **Nova Burst** | An energy orb swells inside three spinning orbit rings, crushes down under converging speed lines, then goes nova: white impact frame, shock dome, floor speed-lines, bolts. |
 
+### Five aura spells
+
+A stone golem rises out of the floor and wears one of the tier auras of [`aura-tiers/`](../aura-tiers/)
+(ported in `src/materials/shots/aura/`, shared timeline in `src/abilities/shots/AuraShot.js`):
+the aura grows out of it, pulses a shockwave into the three dummies at 2.6 s, then dies down
+as the golem sinks back.
+
+| Key | Spell | What happens |
+| --- | --- | --- |
+| <kbd>A</kbd> | **Spectral Roots** | Glowing lime roots studded with thorns curl into a heart behind the golem, cracks run through the flagstones, leaf shards drift up. |
+| <kbd>S</kbd> | **Sapphire Storm** | Stone slabs float around the golem, a jagged bolt and two lightning pillars crackle, anamorphic flares sweep the frame. |
+| <kbd>D</kbd> | **Nebula Wings** | Huge violet-and-pink nebula wings full of stars unfold behind the golem over a floor infall vortex. |
+| <kbd>F</kbd> | **Colosseum Eclipse** | Built on the Event Horizon path: event-horizon sphere, lensed halo, Keplerian accretion disk and screen-space lensing, ringed by a spinning golden colosseum. |
+| <kbd>J</kbd> | **Supernova Crown** | A crown of crystal blades around a supernova core, crescent slashes and a wide celestial sigil. |
+
+Each one has `scale`, `golem` (on/off), `auraGlow`, `pulseStrength`, `lightIntensity` and two colours in the editor.
+
 **How to build your own:** see [`docs/AJOUTER_UN_SORT.md`](docs/AJOUTER_UN_SORT.md) (in French).
 
 ---
@@ -141,7 +158,7 @@ npm run build
 
 | Input | Action |
 | --- | --- |
-| <kbd>1</kbd>–<kbd>9</kbd>, <kbd>0</kbd> | Cast a spell (or arm it in MOBA mode) |
+| <kbd>1</kbd>–<kbd>9</kbd>, <kbd>0</kbd>, <kbd>Q</kbd> … <kbd>N</kbd>, <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> <kbd>F</kbd> <kbd>J</kbd> | Cast a spell (or arm it in MOBA mode) |
 | **Drag** / **right drag** / **scroll** | Orbit / pan / zoom |
 | <kbd>R</kbd> / **double-click** | Reset the view |
 | <kbd>P</kbd> | Pause — the editor keeps applying |

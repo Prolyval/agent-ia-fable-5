@@ -97,3 +97,29 @@ Helpers de `NovaShot` : `setScreen(t, { lines, vignette, flash, focus, ... })` p
 `geyser(...)` pour une fontaine de traits qui jaillit puis se résorbe, `radialStreaks(...)` pour les
 traits de vitesse qui fusent au sol. Chaque sort règle `impactFrame` dans `settings.js` : mettez-le à `0`
 si l'effet plein écran vous gêne.
+
+## Style « aura » (Racines `A`, Orage de saphir `S`, Ailes de nébuleuse `D`, Éclipse du Colisée `F`, Couronne supernova `J`)
+
+Ces cinq sorts héritent de `AuraShot` (qui hérite de `ExtraShot`). Chaque fichier de sort ne fait
+qu'une chose : `createAura()` renvoie une aura de `src/materials/shots/aura/auras/` (copie des auras
+de `aura-tiers/`). `AuraShot` fournit le reste : golem invoqué (`buildGolem()` dans `AuraCore.js`),
+montée de l'aura, onde de choc sur les mannequins à 2,6 s, lumières, disparition.
+
+Pour en ajouter une sixième :
+
+1. copier l'aura de `aura-tiers/js/auras/tXX_*.js` dans `src/materials/shots/aura/auras/` et
+   remplacer les imports (`../core.js` → `../AuraCore.js`, `../kit/*.js` → `../*.js`,
+   `../kit/noise.js` → `../../../../shaders/tsl/noise.js`) ;
+2. créer `src/abilities/shots/<Nom>AuraAbility.js` (10 lignes, voir `EclipseAuraAbility.js`) ;
+3. l'enregistrer aux 4 endroits habituels (réglages + `ELEMENTS` + `ELEMENT_META`, `AbilityManager`,
+   `InputManager`, `glyphs.js`).
+
+Deux règles propres aux auras :
+
+* **Horloge par objet.** TSL compile chaque shader une seule fois, donc `uTime` et `G.level` ne
+  peuvent pas être de simples uniforms partagés : ils lisent `object.userData.aura` à chaque draw
+  (`uniform(0).onObjectUpdate(...)`). `AuraShot` pose cet objet sur tous les meshes du sort, ce qui
+  permet à deux lancers de la même aura de vivre avec leur propre horloge.
+* **Espace local.** Les auras sont dessinées à l'échelle du golem (≈ 6,8 m) puis réduites (`scale`
+  ≈ 0,34). Tout ce qui est calculé dans le vertex shader (billboards Horizon, traînées, particules)
+  repasse donc par `modelWorldMatrix` et multiplie ses tailles par l'échelle de l'objet.

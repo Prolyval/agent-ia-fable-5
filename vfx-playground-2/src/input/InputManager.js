@@ -141,6 +141,22 @@ export class InputManager extends EventEmitter {
       case 'KeyN':
         this.emit('action', 'ability', 22);
         break;
+      // Aura spells
+      case 'KeyA':
+        this.emit('action', 'ability', 23);
+        break;
+      case 'KeyS':
+        this.emit('action', 'ability', 24);
+        break;
+      case 'KeyD':
+        this.emit('action', 'ability', 25);
+        break;
+      case 'KeyF':
+        this.emit('action', 'ability', 26);
+        break;
+      case 'KeyJ':
+        this.emit('action', 'ability', 27);
+        break;
       case 'KeyM':
         this.emit('action', 'toggleShowcase');
         break;

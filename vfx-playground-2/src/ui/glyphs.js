@@ -169,6 +169,42 @@ const NOVA = WRAP(`
   <path d="M50 4V14M50 86V96M4 50H14M86 50H96"/>
 `);
 
+/** 24 Spectral Roots — two roots curling into a heart over a crack. */
+const ROOTS = WRAP(`
+  <path d="M50 88C50 70 30 62 24 44C18 26 34 14 44 24C50 30 46 38 40 36"/>
+  <path d="M50 88C50 70 70 62 76 44C82 26 66 14 56 24C50 30 54 38 60 36"/>
+  <path d="M30 92L42 86M70 92L58 86"/>
+`);
+
+/** 25 Sapphire Storm — a floating slab split by a bolt. */
+const SAPPHIRE = WRAP(`
+  <path d="M22 26L48 18L56 30L30 36Z"/>
+  <path d="M58 12L46 44H60L44 88"/>
+  <path d="M68 46L84 42L86 52L70 56Z"/>
+`);
+
+/** 26 Nebula Wings — two swept wings around a small core. */
+const NEBULA = WRAP(`
+  <circle cx="50" cy="56" r="7"/>
+  <path d="M44 52C34 30 18 22 8 26C18 36 20 52 30 62C36 66 42 62 44 58"/>
+  <path d="M56 52C66 30 82 22 92 26C82 36 80 52 70 62C64 66 58 62 56 58"/>
+`);
+
+/** 27 Colosseum Eclipse — a black disc inside a segmented tilted ring. */
+const COLOSSEUM = WRAP(`
+  <circle cx="50" cy="44" r="16"/>
+  <path d="M12 54C14 66 86 66 88 54" stroke-dasharray="9 6"/>
+  <path d="M14 46C20 34 80 34 86 46" stroke-dasharray="9 6"/>
+  <path d="M50 74V90M38 86H62"/>
+`);
+
+/** 28 Supernova Crown — a crown of blades over a star core. */
+const SUPERNOVA = WRAP(`
+  <circle cx="50" cy="60" r="9"/>
+  <path d="M50 46V8M34 50L22 18M66 50L78 18M24 58L8 40M76 58L92 40"/>
+  <path d="M30 84C40 76 60 76 70 84"/>
+`);
+
 /** Keyed by the ids in `ELEMENTS`. */
 export const ELEMENT_SIGILS = {
   ink: INK,
@@ -193,5 +229,10 @@ export const ELEMENT_SIGILS = {
   abyss: ABYSS,
   crimson: CRIMSON,
   chrono: CHRONO,
-  nova: NOVA
+  nova: NOVA,
+  roots: ROOTS,
+  sapphire: SAPPHIRE,
+  nebula: NEBULA,
+  colosseum: COLOSSEUM,
+  supernova: SUPERNOVA
 };

@@ -855,6 +855,82 @@ export const settings = {
     colorInk: '#100a1c'
   },
 
+  /* Aura spells (summoned golem + tier aura), see abilities/shots/AuraShot.js */
+  roots: {
+    cooldown: 0.5,
+    castAnim: 'cast2',
+    zoneRadius: 5,
+    range: 18,
+    minRange: 6.5,
+    scale: 0.34,
+    golem: true,
+    auraGlow: 1.0,
+    pulseStrength: 1.0,
+    lightIntensity: 0.36,
+    colorLight: '#9dff4a',
+    colorPulse: '#9cff4a'
+  },
+
+  sapphire: {
+    cooldown: 0.5,
+    castAnim: 'cast2',
+    zoneRadius: 5,
+    range: 18,
+    minRange: 6.5,
+    scale: 0.34,
+    golem: true,
+    auraGlow: 1.0,
+    pulseStrength: 1.0,
+    lightIntensity: 0.36,
+    colorLight: '#5a8cff',
+    colorPulse: '#7aa8ff'
+  },
+
+  nebula: {
+    cooldown: 0.5,
+    castAnim: 'cast2',
+    zoneRadius: 5,
+    range: 18,
+    minRange: 6.5,
+    scale: 0.32,
+    golem: true,
+    auraGlow: 1.0,
+    pulseStrength: 1.0,
+    lightIntensity: 0.36,
+    colorLight: '#7c6dff',
+    colorPulse: '#ff66dd'
+  },
+
+  colosseum: {
+    cooldown: 0.5,
+    castAnim: 'cast2',
+    zoneRadius: 5,
+    range: 18,
+    minRange: 6.5,
+    scale: 0.32,
+    golem: true,
+    auraGlow: 1.0,
+    pulseStrength: 1.0,
+    lightIntensity: 0.36,
+    colorLight: '#5c96ff',
+    colorPulse: '#ffb84a'
+  },
+
+  supernova: {
+    cooldown: 0.5,
+    castAnim: 'cast2',
+    zoneRadius: 5,
+    range: 18,
+    minRange: 6.5,
+    scale: 0.32,
+    golem: true,
+    auraGlow: 0.85,
+    pulseStrength: 1.0,
+    lightIntensity: 0.36,
+    colorLight: '#6a9cff',
+    colorPulse: '#bcd6ff'
+  },
+
   /* ------------------------------------------------------------------ */
   /* Camera rig                                                          */
   /* ------------------------------------------------------------------ */
@@ -979,7 +1055,12 @@ export const ELEMENTS = [
   'abyss',
   'crimson',
   'chrono',
-  'nova'
+  'nova',
+  'roots',
+  'sapphire',
+  'nebula',
+  'colosseum',
+  'supernova'
 ];
 
 /**
@@ -1147,6 +1228,41 @@ export const ELEMENT_META = {
     accent: '#a98bff',
     key: 'N',
     hint: 'Nova Burst',
+    cast: CastShape.ZONE
+  },
+  roots: {
+    label: 'Spectral Roots',
+    accent: '#8cff3a',
+    key: 'A',
+    hint: 'Spectral Roots (aura)',
+    cast: CastShape.ZONE
+  },
+  sapphire: {
+    label: 'Sapphire Storm',
+    accent: '#4d84ff',
+    key: 'S',
+    hint: 'Sapphire Storm (aura)',
+    cast: CastShape.ZONE
+  },
+  nebula: {
+    label: 'Nebula Wings',
+    accent: '#8a6dff',
+    key: 'D',
+    hint: 'Nebula Wings (aura)',
+    cast: CastShape.ZONE
+  },
+  colosseum: {
+    label: 'Colosseum Eclipse',
+    accent: '#ffb84a',
+    key: 'F',
+    hint: 'Colosseum Eclipse (aura)',
+    cast: CastShape.ZONE
+  },
+  supernova: {
+    label: 'Supernova Crown',
+    accent: '#9cc0ff',
+    key: 'J',
+    hint: 'Supernova Crown (aura)',
     cast: CastShape.ZONE
   }
 };

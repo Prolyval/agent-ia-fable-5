@@ -13,6 +13,11 @@ import { GlacierAbility } from './shots/GlacierAbility.js';
 import { SolarAbility } from './shots/SolarAbility.js';
 import { VenomAbility } from './shots/VenomAbility.js';
 import { AuroraAbility } from './shots/AuroraAbility.js';
+import { RootsAuraAbility } from './shots/RootsAuraAbility.js';
+import { StormAuraAbility } from './shots/StormAuraAbility.js';
+import { NebulaAuraAbility } from './shots/NebulaAuraAbility.js';
+import { EclipseAuraAbility } from './shots/EclipseAuraAbility.js';
+import { CrownAuraAbility } from './shots/CrownAuraAbility.js';
 import { PrismAbility } from './shots/PrismAbility.js';
 import { RaijinAbility } from './shots/RaijinAbility.js';
 import { FlashStepAbility } from './shots/FlashStepAbility.js';
@@ -49,7 +54,12 @@ const ABILITY_TYPES = {
   abyss: AbyssAbility,
   crimson: CrimsonAbility,
   chrono: ChronoAbility,
-  nova: NovaAbility
+  nova: NovaAbility,
+  roots: RootsAuraAbility,
+  sapphire: StormAuraAbility,
+  nebula: NebulaAuraAbility,
+  colosseum: EclipseAuraAbility,
+  supernova: CrownAuraAbility
 };
 
 const MAX_CONCURRENT = 4;
@@ -157,7 +167,7 @@ function resolveFirstLethalTime(hits) {
  * WebGPU app always boots cleanly with zero console errors during incremental
  * migration (Phases 2–6 add two shots per run).
  */
-export const PORTED_SHOTS = new Set(['ink', 'horizon', 'tempest', 'paper', 'blades', 'eclipse', 'glitch', 'sakura', 'starfall', 'maelstrom', 'glacier', 'solar', 'venom', 'aurora', 'prism', 'raijin', 'flashstep', 'cyclone', 'solaris', 'abyss', 'crimson', 'chrono', 'nova']);
+export const PORTED_SHOTS = new Set(['ink', 'horizon', 'tempest', 'paper', 'blades', 'eclipse', 'glitch', 'sakura', 'starfall', 'maelstrom', 'glacier', 'solar', 'venom', 'aurora', 'prism', 'raijin', 'flashstep', 'cyclone', 'solaris', 'abyss', 'crimson', 'chrono', 'nova', 'roots', 'sapphire', 'nebula', 'colosseum', 'supernova']);
 
 /**
  * Spawns, updates and recycles shot abilities.
