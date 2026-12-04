@@ -102,15 +102,21 @@ Each one has `scale`, `golem` (on/off), `auraGlow`, `pulseStrength`, `lightInten
 
 Each aura has a matching particle that wraps a monster's attacks, plus the impact it lands with
 (`src/materials/shots/aura/wraps/`). Every test bench is the same: a golem carrying the aura throws three
-wrapped attacks at the dummies (`src/abilities/shots/AuraStrikeShot.js`). Hold <kbd>Shift</kbd> with the aura's key.
+wrapped attacks at the dummies (`src/abilities/shots/AuraStrikeShot.js`). Hold <kbd>Shift</kbd> with the aura's tier digit (<kbd>⇧1</kbd> … <kbd>⇧9</kbd>, <kbd>⇧0</kbd> = T10);
+the five auras in the playground also answer to <kbd>Shift</kbd> + their letter.
 
 | Key | Test | Around the attack | On impact |
 | --- | --- | --- | --- |
-| <kbd>⇧A</kbd> / <kbd>K</kbd> | **Roots Strike** | Thorned vines coil around it, leaves and spores peel off, thorny bud at the head. | Spectral roots erupt and close on the target over a cracked seal. |
-| <kbd>⇧S</kbd> | **Storm Strike** | Lightning spine, arcs jumping around it and forks lunging ahead, orbiting stone chips, flare and anamorphic streak. | A bolt falls from the sky and re-strikes, arcs crawl on the floor, blue cracks. |
-| <kbd>⇧D</kbd> | **Nebula Strike** | A ribbon of nebula full of stars, four small galaxy wings beating around a star core, feathers. | A nebula bloom swells, galaxy swirl and infall vortex on the floor, feathers drift down. |
-| <kbd>⇧F</kbd> | **Eclipse Strike** | A mini event horizon: photon ring, lensed halo, accretion disk, real lensing, infalling streaks, golden shards. | The horizon swells and implodes, a golden core bursts, a ring of gold arches runs over a HUD seal. |
-| <kbd>⇧J</kbd> | **Crown Strike** | A spinning crown of crystal blades, crescent slashes and a dashed ring around a supernova core, diamond shards. | Seven blades rain into a ring around the target, a supernova flares, a star circle burns. |
+| <kbd>⇧1</kbd> | **Crescent Strike (T1)** | Two silver crescent slashes spin around it like a buzz blade, thin arcs whirl behind, tiny ruin fragments tumble, shards glint. | Two giant crescents slash an X through the target, drawn tip-first, over the clock-dial ring. |
+| <kbd>⇧2</kbd> | **Ivory Strike (T2)** | Two crossed violet-white crystal blades fly point first, a spinning triangle sigil at the crossing, orbiting shards, star dust. | Two giant blades slam down crossed, a hexagon of crystal bars rises, violet cracks and a hex seal. |
+| <kbd>⇧3</kbd> | **Ruin Strike (T3)** | Three carved ruin blocks orbit it, strung by glowing threads with diamond beads; broken arcs ring the head, white flame tongues stream back. | A stone seal ring rises, three blocks slam down around the target, flame tongues erupt over the T3 star seal. |
+| <kbd>⇧4</kbd> / <kbd>⇧A</kbd> / <kbd>K</kbd> | **Roots Strike (T4)** | Thorned vines coil around it, leaves and spores peel off, thorny bud at the head. | Spectral roots erupt and close on the target over a cracked seal. |
+| <kbd>⇧5</kbd> | **Jade Strike (T5)** | Five jade blade-feathers fletch it like an arrow and beat open and shut, a jade boss at the head, cubes orbit, glints. | A fan of seven jade feathers rises behind the target and snaps open, cubes burst, the notched ring is cut in. |
+| <kbd>⇧6</kbd> | **Cyclone Strike (T6)** | A small emerald tornado drills along it: jagged slash ribbons spiral back, wind streaks, orbiting crystals, flung leaves. | A tornado spins up around the target, crystals ride it, swirl rings turn on the floor. |
+| <kbd>⇧7</kbd> / <kbd>⇧S</kbd> | **Storm Strike (T7)** | Lightning spine, arcs jumping around it and forks lunging ahead, orbiting stone chips, flare and anamorphic streak. | A bolt falls from the sky and re-strikes, arcs crawl on the floor, blue cracks. |
+| <kbd>⇧8</kbd> / <kbd>⇧D</kbd> | **Nebula Strike (T8)** | A ribbon of nebula full of stars, four small galaxy wings beating around a star core, feathers. | A nebula bloom swells, galaxy swirl and infall vortex on the floor, feathers drift down. |
+| <kbd>⇧9</kbd> / <kbd>⇧F</kbd> | **Eclipse Strike (T9)** | A mini event horizon: photon ring, lensed halo, accretion disk, real lensing, infalling streaks, golden shards. | The horizon swells and implodes, a golden core bursts, a ring of gold arches runs over a HUD seal. |
+| <kbd>⇧0</kbd> / <kbd>⇧J</kbd> | **Crown Strike (T10)** | A spinning crown of crystal blades, crescent slashes and a dashed ring around a supernova core, diamond shards. | Seven blades rain into a ring around the target, a supernova flares, a star circle burns. |
 
 **How to build your own:** see [`docs/AJOUTER_UN_SORT.md`](docs/AJOUTER_UN_SORT.md) (in French).
 

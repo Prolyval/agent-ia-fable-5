@@ -1012,6 +1012,86 @@ export const settings = {
     lightIntensity: 0.36,
     colorLight: '#6a9cff'
   },
+  crescentStrike: {
+    cooldown: 0.5,
+    castAnim: 'cast2',
+    zoneRadius: 5,
+    range: 18,
+    minRange: 6.5,
+    wrapScale: 1.0,
+    arcHeight: 1.0,
+    impactScale: 1.0,
+    golem: true,
+    wrapGlow: 1.0,
+    trailGlow: 1.0,
+    impactGlow: 1.0,
+    lightIntensity: 0.36,
+    colorLight: '#a8c0ff'
+  },
+  ivoryStrike: {
+    cooldown: 0.5,
+    castAnim: 'cast2',
+    zoneRadius: 5,
+    range: 18,
+    minRange: 6.5,
+    wrapScale: 1.0,
+    arcHeight: 1.0,
+    impactScale: 1.0,
+    golem: true,
+    wrapGlow: 1.0,
+    trailGlow: 1.0,
+    impactGlow: 1.0,
+    lightIntensity: 0.36,
+    colorLight: '#b590ff'
+  },
+  ruinStrike: {
+    cooldown: 0.5,
+    castAnim: 'cast2',
+    zoneRadius: 5,
+    range: 18,
+    minRange: 6.5,
+    wrapScale: 1.0,
+    arcHeight: 1.0,
+    impactScale: 1.0,
+    golem: true,
+    wrapGlow: 1.0,
+    trailGlow: 1.0,
+    impactGlow: 1.0,
+    lightIntensity: 0.36,
+    colorLight: '#bcd0ff'
+  },
+  jadeStrike: {
+    cooldown: 0.5,
+    castAnim: 'cast2',
+    zoneRadius: 5,
+    range: 18,
+    minRange: 6.5,
+    wrapScale: 1.0,
+    arcHeight: 1.0,
+    impactScale: 1.0,
+    golem: true,
+    wrapGlow: 1.0,
+    trailGlow: 1.0,
+    impactGlow: 1.0,
+    lightIntensity: 0.36,
+    colorLight: '#3dff9a'
+  },
+  cycloneStrike: {
+    cooldown: 0.5,
+    castAnim: 'cast2',
+    zoneRadius: 5,
+    range: 18,
+    minRange: 6.5,
+    wrapScale: 1.0,
+    arcHeight: 1.0,
+    impactScale: 1.0,
+    golem: true,
+    wrapGlow: 1.0,
+    trailGlow: 1.0,
+    impactGlow: 1.0,
+    lightIntensity: 0.36,
+    colorLight: '#3dff90'
+  },
 
   /* ------------------------------------------------------------------ */
   /* Camera rig                                                          */
@@ -1147,7 +1227,12 @@ export const ELEMENTS = [
   'stormStrike',
   'nebulaStrike',
   'eclipseStrike',
-  'crownStrike'
+  'crownStrike',
+  'crescentStrike',
+  'ivoryStrike',
+  'ruinStrike',
+  'jadeStrike',
+  'cycloneStrike'
 ];
 
 /**
@@ -1355,36 +1440,71 @@ export const ELEMENT_META = {
   rootsStrike: {
     label: 'Roots Strike',
     accent: '#7cff2a',
-    key: 'K',
+    key: '⇧4',
     hint: 'Spectral Roots attack particles (monster test)',
     cast: CastShape.ZONE
   },
   stormStrike: {
     label: 'Storm Strike',
     accent: '#5a8cff',
-    key: '⇧S',
+    key: '⇧7',
     hint: 'Sapphire Storm attack particles (monster test)',
     cast: CastShape.ZONE
   },
   nebulaStrike: {
     label: 'Nebula Strike',
     accent: '#b06dff',
-    key: '⇧D',
+    key: '⇧8',
     hint: 'Nebula Wings attack particles (monster test)',
     cast: CastShape.ZONE
   },
   eclipseStrike: {
     label: 'Eclipse Strike',
     accent: '#ffb84a',
-    key: '⇧F',
+    key: '⇧9',
     hint: 'Colosseum Eclipse attack particles (monster test)',
     cast: CastShape.ZONE
   },
   crownStrike: {
     label: 'Crown Strike',
     accent: '#9cc0ff',
-    key: '⇧J',
+    key: '⇧0',
     hint: 'Supernova Crown attack particles (monster test)',
+    cast: CastShape.ZONE
+  },
+  crescentStrike: {
+    label: 'Crescent Strike',
+    accent: '#a8c0ff',
+    key: '⇧1',
+    hint: 'Silver Crescent attack particles (monster test)',
+    cast: CastShape.ZONE
+  },
+  ivoryStrike: {
+    label: 'Ivory Strike',
+    accent: '#c9a8ff',
+    key: '⇧2',
+    hint: 'Ivory Cross attack particles (monster test)',
+    cast: CastShape.ZONE
+  },
+  ruinStrike: {
+    label: 'Ruin Strike',
+    accent: '#bcd0ff',
+    key: '⇧3',
+    hint: 'Ruin Seal attack particles (monster test)',
+    cast: CastShape.ZONE
+  },
+  jadeStrike: {
+    label: 'Jade Strike',
+    accent: '#3dff9a',
+    key: '⇧5',
+    hint: 'Jade Fan attack particles (monster test)',
+    cast: CastShape.ZONE
+  },
+  cycloneStrike: {
+    label: 'Cyclone Strike',
+    accent: '#34ff8c',
+    key: '⇧6',
+    hint: 'Emerald Cyclone attack particles (monster test)',
     cast: CastShape.ZONE
   }
 };

@@ -72,7 +72,12 @@ export class InputManager extends EventEmitter {
 
     // Shift + an aura key: that aura's attack particles on a monster (test benches)
     if (event.shiftKey) {
-      const strike = { KeyA: 28, KeyS: 29, KeyD: 30, KeyF: 31, KeyJ: 32 }[event.code];
+      // Shift + the aura's letter (A S D F J), or Shift + its tier digit (1 … 9, 0 = T10)
+      const strike = {
+        KeyA: 28, KeyS: 29, KeyD: 30, KeyF: 31, KeyJ: 32,
+        Digit1: 33, Digit2: 34, Digit3: 35, Digit4: 28, Digit5: 36,
+        Digit6: 37, Digit7: 29, Digit8: 30, Digit9: 31, Digit0: 32
+      }[event.code];
       if (strike !== undefined) {
         this.emit('action', 'ability', strike);
         return;

@@ -124,11 +124,12 @@ Deux règles propres aux auras :
   ≈ 0,34). Tout ce qui est calculé dans le vertex shader (billboards Horizon, traînées, particules)
   repasse donc par `modelWorldMatrix` et multiplie ses tailles par l'échelle de l'objet.
 
-## Particules d'attaque des auras (tests : `Maj` + touche de l'aura)
+## Particules d'attaque des auras (tests : `Maj` + chiffre du palier)
 
 Chaque aura a sa particule « d'attaque » pour les monstres qui la portent, dans
-`src/materials/shots/aura/wraps/` : `rootsWrap.js`, `stormWrap.js`, `nebulaWrap.js`, `eclipseWrap.js`,
-`crownWrap.js`. Chaque fichier exporte un **kit** (format décrit dans `common.js`) :
+`src/materials/shots/aura/wraps/` : `crescentWrap.js` (T1), `ivoryWrap.js` (T2), `ruinWrap.js` (T3),
+`rootsWrap.js` (T4), `jadeWrap.js` (T5), `cycloneWrap.js` (T6), `stormWrap.js` (T7), `nebulaWrap.js` (T8),
+`eclipseWrap.js` (T9), `crownWrap.js` (T10). Chaque fichier exporte un **kit** (format décrit dans `common.js`) :
 
 * `createWrap()` → `{ group, seed?, update?(t, state) }` : à accrocher sur l'attaque (projectile, dash, coup).
   Repère local : tête à l'origine, déplacement vers +Z (orienter avec `group.lookAt(cible)`) ;
@@ -140,5 +141,6 @@ Chaque instance lit son état dans `object.userData.aura` (`bindAuraState(group,
 `{ time, level }` pour l'enveloppe, `{ time, level, grow, flash, age }` pour l'impact.
 
 `AuraStrikeShot.js` est le banc de test commun (golem, 3 lancers, traînées, impacts, lumières) ;
-un test d'aura tient en 10 lignes (voir `StormStrikeAbility.js`). Touches : `Maj+A` (ou `K`), `Maj+S`,
-`Maj+D`, `Maj+F`, `Maj+J`.
+un test d'aura tient en 10 lignes (voir `StormStrikeAbility.js`). Touches : `Maj` + le chiffre
+du palier (`Maj+1` … `Maj+9`, `Maj+0` = T10). Les cinq auras du playground répondent aussi à `Maj` + leur
+lettre (`Maj+A`/`K`, `Maj+S`, `Maj+D`, `Maj+F`, `Maj+J`).

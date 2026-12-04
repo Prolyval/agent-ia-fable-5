@@ -242,6 +242,39 @@ const CROWN_STRIKE = WRAP(`
   <path d="M38 52L14 70"/>
 `);
 
+/** 34 Crescent Strike — a spinning crescent blade. */
+const CRESCENT_STRIKE = WRAP(`
+  <path d="M70 18C88 30 88 56 70 68C80 52 78 32 62 22Z"/>
+  <path d="M40 60C22 48 22 22 40 10C30 26 32 46 48 56Z"/>
+  <path d="M30 80H70M40 90H60"/>
+`);
+
+/** 35 Ivory Strike — two crossed blades over a triangle. */
+const IVORY_STRIKE = WRAP(`
+  <path d="M20 20L80 80M80 20L20 80"/>
+  <path d="M50 30L66 58H34Z"/>
+`);
+
+/** 36 Ruin Strike — a stone block on a thread, with flames. */
+const RUIN_STRIKE = WRAP(`
+  <rect x="58" y="16" width="26" height="20" rx="2"/>
+  <path d="M58 26L28 40"/>
+  <path d="M24 90C16 76 26 70 22 58C32 66 36 78 30 90M46 90C40 80 46 72 44 64C52 72 54 82 50 90"/>
+`);
+
+/** 37 Jade Strike — a fletched arrow of feathers. */
+const JADE_STRIKE = WRAP(`
+  <path d="M86 50H30"/>
+  <path d="M30 50L14 34M30 50L14 66M40 50L26 32M40 50L26 68"/>
+  <path d="M86 50L76 44V56Z"/>
+`);
+
+/** 38 Cyclone Strike — a sideways tornado. */
+const CYCLONE_STRIKE = WRAP(`
+  <path d="M84 50C70 36 56 66 44 48C34 34 24 64 12 46"/>
+  <path d="M80 38C64 30 52 40 40 34M80 62C64 70 52 60 40 66"/>
+`);
+
 /** Keyed by the ids in `ELEMENTS`. */
 export const ELEMENT_SIGILS = {
   ink: INK,
@@ -276,5 +309,10 @@ export const ELEMENT_SIGILS = {
   stormStrike: STORM_STRIKE,
   nebulaStrike: NEBULA_STRIKE,
   eclipseStrike: ECLIPSE_STRIKE,
-  crownStrike: CROWN_STRIKE
+  crownStrike: CROWN_STRIKE,
+  crescentStrike: CRESCENT_STRIKE,
+  ivoryStrike: IVORY_STRIKE,
+  ruinStrike: RUIN_STRIKE,
+  jadeStrike: JADE_STRIKE,
+  cycloneStrike: CYCLONE_STRIKE
 };
