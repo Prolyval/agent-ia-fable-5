@@ -118,6 +118,8 @@ the five auras in the playground also answer to <kbd>Shift</kbd> + their letter.
 | <kbd>⇧9</kbd> / <kbd>⇧F</kbd> | **Eclipse Strike (T9)** | A mini event horizon: photon ring, lensed halo, accretion disk, real lensing, infalling streaks, golden shards. | The horizon swells and implodes, a golden core bursts, a ring of gold arches runs over a HUD seal. |
 | <kbd>⇧0</kbd> / <kbd>⇧J</kbd> | **Crown Strike (T10)** | A spinning crown of crystal blades, crescent slashes and a dashed ring around a supernova core, diamond shards. | Seven blades rain into a ring around the target, a supernova flares, a star circle burns. |
 
+![T1, T2, T3, T5, T6 attack particles — in flight (left) and on impact (right)](docs/img/aura-strikes-2.jpg)
+
 **How to build your own:** see [`docs/AJOUTER_UN_SORT.md`](docs/AJOUTER_UN_SORT.md) (in French).
 
 ---

@@ -70,14 +70,14 @@ export function createIvoryWrap({ radius = 0.36, length: L = 1.8 } = {}) {
   for (const s of [-1, 1]) {
     const arm = new THREE.Group();
     arm.rotation.z = s * 0.5; //            the X opens around the axis
-    const b = crossBlade(1.25, 0.075, mats);
+    const b = crossBlade(1.6, 0.1, mats);
     b.rotation.x = Math.PI / 2; //           blade +Y → +Z (forward)
     b.rotation.y = s * 0.3;
     b.position.z = -0.3;
     arm.add(b);
     cross.add(arm);
   }
-  group.add(triangleSigil(radius * 2.4, G.level));
+  group.add(triangleSigil(radius * 3.0, G.level));
 
   // orbiting crystal shards
   const shardMat = crystalMaterial({ deep: '#3a1890', light: '#b89cff', core: '#d6c6ff', glow: 1.0 });

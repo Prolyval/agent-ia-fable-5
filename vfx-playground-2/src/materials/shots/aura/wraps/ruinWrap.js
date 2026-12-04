@@ -43,7 +43,7 @@ function carved(stone, s) {
 /** Lightning-flame tongue plane growing along its local +Y (two crossed planes). */
 function tongue(w, h, seed, level) {
   const g = new THREE.Group();
-  const mat = flameTongueMaterial({ edge: C('#3d6bff', 0.7), mid: C('#b9d2ff', 1.3), core: C(WHITE, 2.1), seed, speed: 3.2, gain: 1.0, level });
+  const mat = flameTongueMaterial({ edge: C('#3d6bff', 0.7), mid: C('#b9d2ff', 1.3), core: C(WHITE, 1.6), seed, speed: 3.2, gain: 0.8, level });
   for (let k = 0; k < 2; k++) {
     const geo = new THREE.PlaneGeometry(w * 2, h, 1, 1).translate(0, h / 2, 0);
     const m = new THREE.Mesh(geo, mat);
@@ -94,7 +94,7 @@ export function createRuinWrap({ radius = 0.36, length: L = 1.8 } = {}) {
     group.add(tg);
     tails.push(tg);
   }
-  group.add(billboard([0, 0, 0], radius * 2.4, flareShade({ core: C(WHITE, 1.3), glow: C(BLUE, 1.0), rays: 4, level: G.level, gain: 0.6, pulse: 11 })));
+  group.add(billboard([0, 0, 0], radius * 2.4, flareShade({ core: C(WHITE, 1.3), glow: C(BLUE, 1.0), rays: 4, level: G.level, gain: 0.32, pulse: 11 })));
 
   const pts = [];
   const head = new THREE.Vector3();

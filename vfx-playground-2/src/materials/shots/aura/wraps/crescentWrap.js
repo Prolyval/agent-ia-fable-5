@@ -103,9 +103,9 @@ export function createCrescentWrap({ radius = 0.36, length: L = 1.8 } = {}) {
 /** X of giant crescents through the target over the clock-dial ring. */
 export function createCrescentImpact({ radius = 0.75 } = {}) {
   const group = new THREE.Group();
-  const core = C(CORE, 1.7);
-  const mid = C(MID, 0.95);
-  const edge = C(EDGE, 0.5);
+  const core = C(CORE, 1.25);
+  const mid = C(MID, 0.8);
+  const edge = C(EDGE, 0.45);
   const wIn = (s) => 0.42 * Math.pow(Math.sin(Math.PI * Math.min(1, s * 1.15 + 0.04)), 0.65) * (1.1 - 0.8 * s) + 0.01;
   const slashes = new THREE.Group();
   slashes.position.y = 1.0;
@@ -117,12 +117,12 @@ export function createCrescentImpact({ radius = 0.75 } = {}) {
     g.add(
       new THREE.Mesh(
         arcGeo({ r: (s) => 1.45 + 0.12 * Math.sin(s * Math.PI), a0: 200 * D, a1: 20 * D, w: wIn, w2: (s) => wIn(s) * 0.3, segs: 120 }),
-        revealSlash({ core, mid, edge, teeth: 22, teethDepth: 0.6, speed: 1.4, len: 5, seed: 2.7 + i * 3.3, gain: 1.1 }, i ? uGrow.mul(1.1).sub(0.1).max(0.0) : uGrow)
+        revealSlash({ core, mid, edge, teeth: 22, teethDepth: 0.6, speed: 1.4, len: 5, seed: 2.7 + i * 3.3, gain: 0.62 }, i ? uGrow.mul(1.1).sub(0.1).max(0.0) : uGrow)
       )
     );
     slashes.add(g);
   }
-  group.add(billboard([0, 1.0, 0], 2.6, flareShade({ core: C(CORE, 1.4), glow: C(MID, 1.0), rays: 4, level: G.level.mul(uFlash), gain: 1.1 })));
+  group.add(billboard([0, 1.0, 0], 2.6, flareShade({ core: C(CORE, 1.4), glow: C(MID, 1.0), rays: 4, level: G.level.mul(uFlash), gain: 0.6 })));
 
   // clock-dial ring (the T1 floor), drawn around by uGrow
   const ringCol = C('#cfe0ff', 1.0);
@@ -141,7 +141,7 @@ export function createCrescentImpact({ radius = 0.75 } = {}) {
       const r1 = aaLine(r.sub(5.35), 0.1);
       const r2 = aaLine(r.sub(7.45), 0.09);
       const halo = exp(abs(r.sub(5.35)).mul(-2.2)).mul(0.25);
-      return ringCol.mul(r1.mul(2.6).add(r2.mul(2.2)).add(ticks.mul(1.6)).add(halo)).mul(drawn);
+      return ringCol.mul(r1.mul(1.5).add(r2.mul(1.3)).add(ticks.mul(1.0)).add(halo)).mul(drawn).mul(0.75);
     })
   );
 
