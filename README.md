@@ -42,3 +42,7 @@ Voir aussi `docs/VPS_CONTINUOUS_RUN.md`.
 ## Regle de securite
 
 Recherche d'abord. Paper trading ensuite. Argent reel seulement apres backtests, limites de risque, API sans retrait, et validation humaine explicite.
+
+## Roblox Studio
+
+Plugin Three Live, catalogue des dix auras et scènes R15 jouables. [Télécharger et installer les auras](roblox/three-live-auras/README.md)

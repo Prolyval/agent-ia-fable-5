@@ -1,0 +1,22 @@
+THREE LIVE · CONVERTISSEUR D’AURAS V3
+
+Dans Studio, sélectionner le modèle R15. La barre « Three Live · Auras v3 » équipe les dix auras compilées. Le bouton « Rendu HDR » calcule une vue de l’aura, du rig et du sol de référence avec les shaders importés. Pour une pièce dont Roblox limite la lecture du maillage, la vue HDR utilise sa surface de collision. Cela concerne la tête du R15 de démonstration.
+
+Dans la place R15 fournie, lancer Play. Les touches 1 à 9 puis 0 équipent les dix auras. H ouvre ou referme la vue HDR animée. Retour arrière enlève l’aura. Le rendu 3D de jeu s’adapte à la scène Roblox. La vue HDR recalcule les fragments, les mélanges, le halo et l’exposition dans le client Luau. Elle présente le rig et le sol du dépôt, suit la caméra et utilise les couleurs des pièces de l’avatar. Sa cadence dépend du temps de calcul. Les textures d’habillement et le décor arbitraire du jeu nécessitent leur propre intégration.
+
+Recompiler une version des sources
+
+1. Installer le modèle Three-Live-Auras-v3.rbxm comme plugin local de Roblox Studio.
+2. Sur Windows avec Node.js 24, décompresser ce dossier en entier et ouvrir Demarrer.cmd. Sélectionner le dossier aura-tiers qui contient js/auras. Une console affiche le convertisseur local.
+3. Dans Studio, sélectionner le R15 puis cliquer « Reconvertir les sources ». Autoriser la connexion du plugin à 127.0.0.1:49331 si Studio la demande. Le catalogue installé dans la place porte un identifiant ThreeLiveBuild. Après la compilation, les auras jouent sans connexion au convertisseur.
+
+Source validée
+https://github.com/Prolyval/agent-ia-fable-5/tree/claude/aura-tiers/aura-tiers
+Commit f7ef63caaa54629a6ea412427f3ef7b7a659fe31 · Three.js 0.185.1
+
+Le compilateur lit les géométries, les fonctions update et leurs variables capturées, les graines des particules, les programmes TSL et les paramètres de lumière de ce kit. Une opération de mouvement ou de matériau non reconnue arrête la compilation avec le nom du fichier. Le code de calcul tourne ensuite dans le client Roblox.
+
+En Play, le rig expose les BindableFunctions locales ChoisirAura, CalerAura, ApercuAuraHDR et RendreAuraHDR. ApercuAuraHDR:Invoke(true) ouvre la vue animée du rig. RendreAuraHDR:Invoke({time=2.375,level=1,width=288,height=192,avatar=true,floor=true}) renvoie un buffer RGBA et une Vector2. Les options liveCamera, camera (CFrame dans le repère du sort), fov et samples (1 ou 4) servent à reproduire une prise. Sans time, le lecteur utilise le temps de l’aura en cours. Les contrôles et les données de l’aura sont disponibles côté client.
+
+
+À la réimportation, les matériaux animés sont recompilés depuis leurs expressions de temps. Le lecteur répartit le calcul entre plusieurs tâches Luau et anime à chaque image les rotations de socle reconnues dans le shader. Le convertisseur vérifie les calculs optimisés par rapport au programme source. La cadence des textures dépend du matériel. Sans rig sélectionné ni rig de démonstration, un bouton d’aura équipe le R15 du joueur au lancement et à chaque réapparition.
