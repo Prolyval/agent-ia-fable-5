@@ -157,6 +157,10 @@ export class InputManager extends EventEmitter {
       case 'KeyJ':
         this.emit('action', 'ability', 27);
         break;
+      // Aura attack particles (monster tests)
+      case 'KeyK':
+        this.emit('action', 'ability', 28);
+        break;
       case 'KeyM':
         this.emit('action', 'toggleShowcase');
         break;

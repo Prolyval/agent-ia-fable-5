@@ -931,6 +931,24 @@ export const settings = {
     colorPulse: '#bcd6ff'
   },
 
+  /* Spectral Roots attack particles on a monster (test bench), see RootsStrikeAbility.js */
+  rootsStrike: {
+    cooldown: 0.5,
+    castAnim: 'cast2',
+    zoneRadius: 5,
+    range: 18,
+    minRange: 6.5,
+    wrapScale: 1.0,
+    arcHeight: 1.0,
+    eruptionScale: 1.0,
+    golem: true,
+    wrapGlow: 1.0,
+    leafGlow: 1.0,
+    eruptionGlow: 1.0,
+    lightIntensity: 0.36,
+    colorLight: '#9dff4a'
+  },
+
   /* ------------------------------------------------------------------ */
   /* Camera rig                                                          */
   /* ------------------------------------------------------------------ */
@@ -1060,7 +1078,8 @@ export const ELEMENTS = [
   'sapphire',
   'nebula',
   'colosseum',
-  'supernova'
+  'supernova',
+  'rootsStrike'
 ];
 
 /**
@@ -1263,6 +1282,13 @@ export const ELEMENT_META = {
     accent: '#9cc0ff',
     key: 'J',
     hint: 'Supernova Crown (aura)',
+    cast: CastShape.ZONE
+  },
+  rootsStrike: {
+    label: 'Roots Strike',
+    accent: '#7cff2a',
+    key: 'K',
+    hint: 'Spectral Roots attack particles (monster test)',
     cast: CastShape.ZONE
   }
 };

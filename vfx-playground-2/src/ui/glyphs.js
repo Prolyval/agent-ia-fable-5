@@ -205,6 +205,14 @@ const SUPERNOVA = WRAP(`
   <path d="M30 84C40 76 60 76 70 84"/>
 `);
 
+/** 29 Roots Strike — a seed flying inside a coiled vine. */
+const ROOTS_STRIKE = WRAP(`
+  <circle cx="74" cy="30" r="8"/>
+  <path d="M66 36C58 30 50 46 42 40C34 34 26 52 18 46"/>
+  <path d="M64 26C52 18 46 34 36 28C28 24 22 34 12 30"/>
+  <path d="M30 70L22 88M44 66L44 90M58 70L66 88"/>
+`);
+
 /** Keyed by the ids in `ELEMENTS`. */
 export const ELEMENT_SIGILS = {
   ink: INK,
@@ -234,5 +242,6 @@ export const ELEMENT_SIGILS = {
   sapphire: SAPPHIRE,
   nebula: NEBULA,
   colosseum: COLOSSEUM,
-  supernova: SUPERNOVA
+  supernova: SUPERNOVA,
+  rootsStrike: ROOTS_STRIKE
 };

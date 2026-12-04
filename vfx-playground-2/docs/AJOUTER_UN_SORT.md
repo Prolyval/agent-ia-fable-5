@@ -123,3 +123,18 @@ Deux règles propres aux auras :
 * **Espace local.** Les auras sont dessinées à l'échelle du golem (≈ 6,8 m) puis réduites (`scale`
   ≈ 0,34). Tout ce qui est calculé dans le vertex shader (billboards Horizon, traînées, particules)
   repasse donc par `modelWorldMatrix` et multiplie ses tailles par l'échelle de l'objet.
+
+## Particules d'attaque des auras (test : Racines spectrales, touche `K`)
+
+Chaque aura aura sa particule « d'attaque » pour les monstres qui la portent. La première est
+`src/materials/shots/aura/wraps/rootsWrap.js` :
+
+* `createRootsWrap({ radius, length })` → `{ group, seed }` : à accrocher sur l'attaque (projectile, dash,
+  coup). Repère local : tête à l'origine, déplacement vers +Z. `seed` est le cristal de sève de la démo,
+  à masquer si l'attaque a déjà son propre mesh ;
+* `createRootsEruption({ radius, height })` → `{ group }` : à poser au sol sur la cible au moment de l'impact ;
+* `bindAuraState(group, state)` : chaque instance lit `state.time`, `state.level` (0..1) et `state.grow`
+  (0..1, pousse des racines) à chaque image.
+
+`RootsStrikeAbility.js` montre l'usage complet (charge dans le poing, vol en arc, traînée de feuilles en
+espace monde via `ctx.particles`, impact).
