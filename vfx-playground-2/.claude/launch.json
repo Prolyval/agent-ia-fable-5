@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "vfxshots2", "runtimeExecutable": "npx", "runtimeArgs": ["vite", "--port", "5620", "--strictPort"], "port": 5620 }
+  ]
+}

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Aura Pack</title>
+  <style>
+    :root {
+      --bg: #070a1c;
+      --panel: rgba(10, 13, 32, 0.78);
+      --line: rgba(140, 170, 255, 0.22);
+      --text: #e9edff;
+      --muted: #96a0c8;
+      --accent: #8fb4ff;
+    }
+    :root[data-theme="light"] { --bg: #070a1c; }
+    html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text); overflow: hidden;
+      font: 14px/1.35 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    canvas { display: block; touch-action: none; }
+    .title { position: fixed; top: calc(14px + env(safe-area-inset-top)); left: 16px; right: 16px; pointer-events: none;
+      font-weight: 700; letter-spacing: .14em; text-transform: uppercase; font-size: 12px; color: var(--muted); }
+    .title b { color: var(--text); }
+    .ui {
+      position: fixed; left: 16px; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom));
+      display: flex; flex-direction: column; gap: 10px; align-items: center;
+      padding: 12px 14px; border-radius: 16px; background: var(--panel); border: 1px solid var(--line);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); max-width: 640px; margin: 0 auto;
+    }
+    .seg { display: flex; gap: 6px; width: 100%; }
+    .seg button {
+      flex: 1; appearance: none; border: 1px solid var(--line); cursor: pointer; border-radius: 10px; padding: 10px 6px;
+      font: 700 12px/1.1 system-ui, sans-serif; letter-spacing: .05em; color: var(--muted); background: rgba(255,255,255,.04);
+      transition: background .2s, color .2s, box-shadow .2s;
+    }
+    .seg button[data-aura="0"].on { color: #2a1600; background: linear-gradient(180deg, #ffe3a1, #ffad3b); box-shadow: 0 0 18px rgba(255,170,60,.45); }
+    .seg button[data-aura="1"].on { color: #2a0626; background: linear-gradient(180deg, #ffc2f2, #ff4fd2); box-shadow: 0 0 18px rgba(255,80,210,.45); }
+    .seg button[data-aura="2"].on { color: #022432; background: linear-gradient(180deg, #d4f8ff, #5fe3ff); box-shadow: 0 0 18px rgba(95,227,255,.45); }
+    .row { display: flex; flex-wrap: wrap; gap: 8px 18px; justify-content: center; align-items: center; }
+    label { display: flex; align-items: center; gap: 8px; color: var(--muted); white-space: nowrap; }
+    label output { color: var(--text); min-width: 34px; font-variant-numeric: tabular-nums; }
+    input[type="range"] { width: 110px; accent-color: var(--accent); }
+    input[type="checkbox"] { accent-color: var(--accent); width: 16px; height: 16px; }
+    body.clean .ui, body.clean .title { display: none; }
+    @media (max-width: 520px) {
+      input[type="range"] { width: 84px; }
+      .seg button { font-size: 11px; padding: 9px 4px; }
+    }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div class="title"><b>Aura Pack</b> · glisser pour tourner, pincer pour zoomer</div>
+  <div class="ui">
+    <div class="seg">
+      <button type="button" data-aura="0">Trou noir</button>
+      <button type="button" data-aura="1">Ailes nébuleuse</button>
+      <button type="button" data-aura="2">Couronne supernova</button>
+    </div>
+    <div class="row">
+      <label>Intensité <input id="power" type="range" min="0.3" max="1.5" step="0.05" value="1" /><output id="powerOut">1.00</output></label>
+      <label>Vitesse <input id="speed" type="range" min="0.2" max="2" step="0.05" value="1" /><output id="speedOut">1.00</output></label>
+      <label><input id="spin" type="checkbox" checked /> Caméra auto</label>
+    </div>
+  </div>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
