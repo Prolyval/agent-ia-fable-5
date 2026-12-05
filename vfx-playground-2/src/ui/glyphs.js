@@ -292,6 +292,14 @@ const REQUIEM = WRAP(`
   <path d="M10 90C36 82 64 82 90 90"/>
 `);
 
+/** 41 Golden Lotus — an open lotus seen from the side. */
+const BLOOM = WRAP(`
+  <path d="M50 78C40 62 42 38 50 22C58 38 60 62 50 78Z"/>
+  <path d="M50 78C34 72 24 54 26 38C38 46 46 60 50 78M50 78C66 72 76 54 74 38C62 46 54 60 50 78"/>
+  <path d="M50 78C32 82 16 74 8 60C24 60 40 66 50 78M50 78C68 82 84 74 92 60C76 60 60 66 50 78"/>
+  <path d="M24 88H76"/>
+`);
+
 /** Keyed by the ids in `ELEMENTS`. */
 export const ELEMENT_SIGILS = {
   ink: INK,
@@ -333,5 +341,6 @@ export const ELEMENT_SIGILS = {
   jadeStrike: JADE_STRIKE,
   cycloneStrike: CYCLONE_STRIKE,
   ichor: ICHOR,
-  requiem: REQUIEM
+  requiem: REQUIEM,
+  bloom: BLOOM
 };

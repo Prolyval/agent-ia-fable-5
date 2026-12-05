@@ -1132,6 +1132,20 @@ export const settings = {
     colorViolet: '#6a1cff',
     colorInk: '#07020c'
   },
+  bloom: {
+    cooldown: 0.5,
+    castAnim: 'cast2',
+    zoneRadius: 5,
+    range: 18,
+    minRange: 6.5,
+    flowerSize: 1.0,
+    petalGlow: 1.0,
+    pollen: 1.0,
+    vines: true,
+    blossoms: true,
+    lightIntensity: 0.4,
+    colorLight: '#ffb86a'
+  },
 
   /* ------------------------------------------------------------------ */
   /* Camera rig                                                          */
@@ -1274,7 +1288,8 @@ export const ELEMENTS = [
   'jadeStrike',
   'cycloneStrike',
   'ichor',
-  'requiem'
+  'requiem',
+  'bloom'
 ];
 
 /**
@@ -1561,6 +1576,13 @@ export const ELEMENT_META = {
     accent: '#ff3df0',
     key: ';',
     hint: 'A red bolt, lines of slashes, one wide cut, then pillars of violet ribbons',
+    cast: CastShape.ZONE
+  },
+  bloom: {
+    label: 'Golden Lotus',
+    accent: '#ff6fae',
+    key: "'",
+    hint: 'A seed of light, a giant bud closing on one target, then the lotus opens',
     cast: CastShape.ZONE
   }
 };

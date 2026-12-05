@@ -162,6 +162,32 @@ flares, rings, particles and the impact frame come from the Storm/Nova kits.
 
 ▶ [Video of the full cast (MP4, 5.6 s)](docs/video/requiem.mp4)
 
+### Golden Lotus — <kbd>'</kbd> (two keys right of <kbd>L</kbd>)
+
+A single-target spell: everything happens on one dummy (`src/abilities/shots/BloomAbility.js`, pieces in
+`src/materials/shots/bloom/BloomKit.js`).
+
+| Time | What happens |
+| --- | --- |
+| 0 – 0.35 s | A seed of light gathers at the caster over a small rosette. |
+| 0.35 – 0.8 s | The seed arcs to the target, shedding petals. |
+| 0.8 s | It lands: a rosette of light draws itself on the floor around the dummy. |
+| 0.85 – 1.55 s | Vines spiral in; a giant bud grows closed around the dummy and swallows it. |
+| 1.55 – 1.85 s | The bud trembles and heats up. |
+| 1.85 s | Bloom: three rings of petals snap open, petals and pollen burst out. |
+| 2.1 – 3.9 s | The lotus breathes, pollen spirals up, small blossoms pop open in a ring around it. |
+| 3.9 – 4.7 s | The petals droop and burn away from their edges; the last ones are carried up. |
+
+The petals are real meshes, not sprites: `petalGeo()` builds a curled, cupped petal, `petalMaterial()` shades it
+(stepped gradient, veins, darker outside, golden rim, burn-away driven by `erode`), `flower()` arranges rings of
+them and `poseFlower()` opens each ring with a small overshoot. `lotusRings()` and `blossomRings()` are the two
+flower recipes; `vine()`, `mandala()`, `pollen()` and `heartGlow()` are the rest. Change the palette in `LOTUS`
+or pass another one per ring to get a different flower.
+
+![Golden Lotus — bud, bloom, open lotus, withering](docs/img/bloom.jpg)
+
+▶ [Video of the full cast (MP4, 5.2 s)](docs/video/bloom.mp4)
+
 ---
 
 <a id="customise-a-spell"></a>
