@@ -1,5 +1,7 @@
 # agent-ia-fable-5
 
+**Roblox Studio · Colisée** — Pour équiper les monstres avec les dix auras et jouer les particules de leur aura sur leurs compétences, commence ici. [Guide d’installation](roblox/colisee/README.md) · [Prompt à copier pour l’agent Studio](prompts/COLISEE_AURAS_ATTAQUES.md) · [Téléchargements v4](https://github.com/Prolyval/agent-ia-fable-5/releases/tag/three-live-colisee-v4.0.0)
+
 Pack public et safe pour piloter Fable 5 / Claude Code en mode research desk crypto.
 
 Objectif operationnel:
@@ -45,4 +47,4 @@ Recherche d'abord. Paper trading ensuite. Argent reel seulement apres backtests,
 
 ## Roblox Studio
 
-Plugin Three Live, catalogue des dix auras et scènes R15 jouables. [Télécharger et installer les auras](roblox/three-live-auras/README.md)
+Pour Colisée, utilise le [plugin Auras et Attaques](roblox/colisee/README.md). Pour Sakura Tempest, Crimson Fissure, Chrono Tide et Nova Burst, utilise le [plugin Playground HDR](roblox/three-live-playground/README.md). La [documentation des auras v3](roblox/three-live-auras/README.md) reste disponible.

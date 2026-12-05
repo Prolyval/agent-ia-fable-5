@@ -1,5 +1,7 @@
 # Three Live · Auras pour Roblox Studio
 
+**Pour intégrer les dix auras et leurs particules d’attaque dans Colisée, suivre le [guide Colisée v4](../colisee/README.md).** Cette page documente le lecteur d’auras v3 également embarqué dans le plugin combiné.
+
 Le plugin équipe un R15 avec l’une des dix auras du projet Three.js. Les mouvements, les particules et les matériaux animés sont compilés pour le lecteur Luau. Une fois le catalogue importé dans une place, il se joue localement dans le client Roblox.
 
 **[Télécharger le plugin Roblox Studio](https://github.com/Prolyval/agent-ia-fable-5/releases/download/three-live-auras-v3.0.0/Three-Live-Auras-v3.rbxm)** · [Tous les fichiers de la version](https://github.com/Prolyval/agent-ia-fable-5/releases/tag/three-live-auras-v3.0.0)
