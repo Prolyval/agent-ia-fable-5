@@ -139,6 +139,29 @@ Settings: `scale`, `burstSize`, `poolSize`, `tendrils`, `glow`, `lightIntensity`
 
 ▶ [Video of the full cast (MP4, 4.8 s)](docs/video/ichor-bloom.mp4)
 
+### Violet Requiem — <kbd>;</kbd> (the key right of <kbd>L</kbd>)
+
+Built by breaking a reference video down frame by frame, one shader per element, then matching its timings
+(`src/abilities/shots/RequiemAbility.js`, pieces in `src/materials/shots/requiem/RequiemKit.js`).
+
+| Time | What happens |
+| --- | --- |
+| 0 – 0.7 s | Red charge at the caster: a red star, sparks, short red slash marks flickering around it. |
+| 0.7 s | A red-violet bolt falls from the sky; red blades burst out of the ground, shock ring. |
+| 1.25 s | Release: magenta column, red streamers, two giant crescents, a splash of violet liquid, impact frame. |
+| 1.4 – 2.3 s | Three lines of slashes race to the dummies; crescent arcs keep popping over each line. |
+| 2.3 s | One wide red slash circles the arena through all three dummies. |
+| 2.55 – 4.3 s | A pillar on each dummy: magenta column, fountain of violet ribbons, black blades, thin rays, black shards. |
+
+New pieces: `beam()` (column that reads as a volume), `ribbonFan()` (twisted ribbons with stepped bands that shoot
+out, erode and come back at another angle), `spikeCrown()` (black blades with a violet rim, or glowing red),
+`crescent()` (slash drawn tip-first). The violet splash is the ichor field with another palette. Bolts, streaks,
+flares, rings, particles and the impact frame come from the Storm/Nova kits.
+
+![Violet Requiem — strike, release, wide slash, pillars](docs/img/requiem.jpg)
+
+▶ [Video of the full cast (MP4, 5.6 s)](docs/video/requiem.mp4)
+
 ---
 
 <a id="customise-a-spell"></a>
