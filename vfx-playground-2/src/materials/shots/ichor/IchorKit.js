@@ -40,7 +40,7 @@ const uSeed = auraValue('seed', 0);
  * The ichor field at p (unit disc, |p| = 1 at the edge of the quad).
  * Returns { rgb, a } — premultiplied colour (HDR) and coverage.
  */
-export function ichorField(p, k, seed, { lobes = 4, twist = 1.4, heat = 1.0, holeMax = 0.3 } = {}) {
+export function ichorField(p, k, seed, { lobes = 4, twist = 1.4, heat = 1.0, holeMax = 0.3, rim = RED, hot: hotCol = HOT, body: bodyCol = BODY } = {}) {
   const kk = k.clamp(0.0, 1.0);
   const g = float(1.0).sub(pow(float(1.0).sub(kk.mul(1.6).min(1.0)), 3.0)).max(0.04); //  expansion
   const r = length(p);
@@ -84,11 +84,11 @@ export function ichorField(p, k, seed, { lobes = 4, twist = 1.4, heat = 1.0, hol
   const halo = exp(min(d, 0.0).mul(10.0)).mul(float(1.0).sub(body)).mul(shape);
 
   const burn = float(heat).mul(float(1.25).sub(kk.mul(0.75)));
-  const emis = RED.mul(rimL.mul(1.8).add(band.mul(0.22)).add(vein.mul(0.18)).add(contour).add(halo.mul(0.45)).add(hot.mul(1.4)))
-    .add(HOT.mul(hot.mul(1.6)))
+  const emis = rim.mul(rimL.mul(1.8).add(band.mul(0.22)).add(vein.mul(0.18)).add(contour).add(halo.mul(0.45)).add(hot.mul(1.4)))
+    .add(hotCol.mul(hot.mul(1.6)))
     .mul(burn);
   const fadeEdge = float(1.0).sub(smoothstep(0.88, 1.0, r));
-  const rgb = BODY.mul(body).add(BODY.mul(band).mul(3.0)).add(emis).mul(fadeEdge);
+  const rgb = bodyCol.mul(body).add(bodyCol.mul(band).mul(3.0)).add(emis).mul(fadeEdge);
   const alpha = body.mul(0.95).add(halo.mul(0.3)).min(1.0).mul(fadeEdge);
   return { rgb, a: alpha };
 }

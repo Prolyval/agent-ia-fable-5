@@ -1106,6 +1106,32 @@ export const settings = {
     lightIntensity: 0.4,
     colorLight: '#ff2414'
   },
+  requiem: {
+    cooldown: 0.5,
+    castAnim: 'cast2',
+    zoneRadius: 5,
+    range: 18,
+    minRange: 6.5,
+    pillarSize: 1.0,
+    flareSize: 1.0,
+    boltSize: 1.0,
+    boltGlow: 1.0,
+    beamGlow: 1.0,
+    ribbonGlow: 1.0,
+    slashGlow: 1.0,
+    flareGlow: 1.0,
+    ringGlow: 1.0,
+    splashOpacity: 1.0,
+    vignetteStrength: 0.5,
+    impactFrame: 1.0,
+    aberrationStrength: 1.0,
+    lightIntensity: 0.4,
+    colorCore: '#fff0fa',
+    colorRed: '#ff1f3a',
+    colorMagenta: '#ff3df0',
+    colorViolet: '#6a1cff',
+    colorInk: '#07020c'
+  },
 
   /* ------------------------------------------------------------------ */
   /* Camera rig                                                          */
@@ -1247,7 +1273,8 @@ export const ELEMENTS = [
   'ruinStrike',
   'jadeStrike',
   'cycloneStrike',
-  'ichor'
+  'ichor',
+  'requiem'
 ];
 
 /**
@@ -1527,6 +1554,13 @@ export const ELEMENT_META = {
     accent: '#ff2414',
     key: 'L',
     hint: 'Black ichor gathers, blooms into a flower of liquid and bites with tendrils',
+    cast: CastShape.ZONE
+  },
+  requiem: {
+    label: 'Violet Requiem',
+    accent: '#ff3df0',
+    key: ';',
+    hint: 'A red bolt, lines of slashes, one wide cut, then pillars of violet ribbons',
     cast: CastShape.ZONE
   }
 };

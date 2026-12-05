@@ -284,6 +284,14 @@ const ICHOR = WRAP(`
   <circle cx="50" cy="50" r="6"/>
 `);
 
+/** 40 Violet Requiem — a pillar between two ribbons, a slash underneath. */
+const REQUIEM = WRAP(`
+  <path d="M46 8L42 70H58L54 8"/>
+  <path d="M40 70C28 58 16 60 8 48M60 70C72 58 84 60 92 48"/>
+  <path d="M36 70C26 72 20 78 14 76M64 70C74 72 80 78 86 76"/>
+  <path d="M10 90C36 82 64 82 90 90"/>
+`);
+
 /** Keyed by the ids in `ELEMENTS`. */
 export const ELEMENT_SIGILS = {
   ink: INK,
@@ -324,5 +332,6 @@ export const ELEMENT_SIGILS = {
   ruinStrike: RUIN_STRIKE,
   jadeStrike: JADE_STRIKE,
   cycloneStrike: CYCLONE_STRIKE,
-  ichor: ICHOR
+  ichor: ICHOR,
+  requiem: REQUIEM
 };

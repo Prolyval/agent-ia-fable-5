@@ -178,6 +178,9 @@ export class InputManager extends EventEmitter {
       case 'KeyL':
         this.emit('action', 'ability', 38);
         break;
+      case 'Semicolon': // the key right of L (M on AZERTY)
+        this.emit('action', 'ability', 39);
+        break;
       case 'KeyM':
         this.emit('action', 'toggleShowcase');
         break;
