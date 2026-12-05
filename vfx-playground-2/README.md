@@ -137,6 +137,8 @@ Settings: `scale`, `burstSize`, `poolSize`, `tendrils`, `glow`, `lightIntensity`
 
 ![Ichor Bloom — charge, bloom and tendrils, bite](docs/img/ichor-bloom.jpg)
 
+▶ [Video of the full cast (MP4, 4.8 s)](docs/video/ichor-bloom.mp4)
+
 ---
 
 <a id="customise-a-spell"></a>
