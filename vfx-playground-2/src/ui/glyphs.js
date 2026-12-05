@@ -275,6 +275,15 @@ const CYCLONE_STRIKE = WRAP(`
   <path d="M80 38C64 30 52 40 40 34M80 62C64 70 52 60 40 66"/>
 `);
 
+/** 39 Ichor Bloom — a four-lobed splash of liquid around a hollow heart. */
+const ICHOR = WRAP(`
+  <path d="M50 38C40 22 46 10 52 8C56 20 64 24 58 38"/>
+  <path d="M62 50C78 40 90 46 92 52C80 56 76 64 62 58"/>
+  <path d="M50 62C60 78 54 90 48 92C44 80 36 76 42 62"/>
+  <path d="M38 50C22 60 10 54 8 48C20 44 24 36 38 42"/>
+  <circle cx="50" cy="50" r="6"/>
+`);
+
 /** Keyed by the ids in `ELEMENTS`. */
 export const ELEMENT_SIGILS = {
   ink: INK,
@@ -314,5 +323,6 @@ export const ELEMENT_SIGILS = {
   ivoryStrike: IVORY_STRIKE,
   ruinStrike: RUIN_STRIKE,
   jadeStrike: JADE_STRIKE,
-  cycloneStrike: CYCLONE_STRIKE
+  cycloneStrike: CYCLONE_STRIKE,
+  ichor: ICHOR
 };

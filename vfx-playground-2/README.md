@@ -122,6 +122,21 @@ the five auras in the playground also answer to <kbd>Shift</kbd> + their letter.
 
 **How to build your own:** see [`docs/AJOUTER_UN_SORT.md`](docs/AJOUTER_UN_SORT.md) (in French).
 
+### Ichor Bloom — <kbd>L</kbd>
+
+Black viscous liquid lit only by blood-red rims (`src/materials/shots/ichor/IchorKit.js`, spell in
+`src/abilities/shots/IchorAbility.js`). One procedural field drives every piece: domain-warped noise inside a
+four-lobed envelope with a hollow heart, which expands and then dries into broken strands. Every boundary gets a
+hot red rim line, a red band just inside it, thin red veins and white-pink hot pools. Normal blending with
+premultiplied alpha, so the black really darkens the scene and the red is added on top.
+
+Ichor is drawn in and churns into an orb above the caster → the orb blooms into a flower of black liquid (facing
+the camera and spread on the floor) and sprays droplets → three tendrils race along the ground, coil up the
+dummies and bite with a small bloom each → they pull back, the pools dry, embers rise.
+Settings: `scale`, `burstSize`, `poolSize`, `tendrils`, `glow`, `lightIntensity`, `colorLight`.
+
+![Ichor Bloom — charge, bloom and tendrils, bite](docs/img/ichor-bloom.jpg)
+
 ---
 
 <a id="customise-a-spell"></a>

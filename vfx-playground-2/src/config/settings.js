@@ -1092,6 +1092,20 @@ export const settings = {
     lightIntensity: 0.36,
     colorLight: '#3dff90'
   },
+  ichor: {
+    cooldown: 0.5,
+    castAnim: 'cast2',
+    zoneRadius: 5,
+    range: 18,
+    minRange: 6.5,
+    scale: 1,
+    burstSize: 1,
+    poolSize: 1,
+    tendrils: true,
+    glow: 1,
+    lightIntensity: 0.4,
+    colorLight: '#ff2414'
+  },
 
   /* ------------------------------------------------------------------ */
   /* Camera rig                                                          */
@@ -1232,7 +1246,8 @@ export const ELEMENTS = [
   'ivoryStrike',
   'ruinStrike',
   'jadeStrike',
-  'cycloneStrike'
+  'cycloneStrike',
+  'ichor'
 ];
 
 /**
@@ -1505,6 +1520,13 @@ export const ELEMENT_META = {
     accent: '#34ff8c',
     key: '⇧6',
     hint: 'Emerald Cyclone attack particles (monster test)',
+    cast: CastShape.ZONE
+  },
+  ichor: {
+    label: 'Ichor Bloom',
+    accent: '#ff2414',
+    key: 'L',
+    hint: 'Black ichor gathers, blooms into a flower of liquid and bites with tendrils',
     cast: CastShape.ZONE
   }
 };

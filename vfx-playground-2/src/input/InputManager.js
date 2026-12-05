@@ -175,6 +175,9 @@ export class InputManager extends EventEmitter {
       case 'KeyK':
         this.emit('action', 'ability', 28);
         break;
+      case 'KeyL':
+        this.emit('action', 'ability', 38);
+        break;
       case 'KeyM':
         this.emit('action', 'toggleShowcase');
         break;
