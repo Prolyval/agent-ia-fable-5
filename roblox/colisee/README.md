@@ -2,33 +2,35 @@
 
 Le monstre porte une aura persistante. Quand il lance une compétence, le client utilise le rang de cette aura pour choisir l’enveloppe, la traînée, les particules et l’impact du lancer. Un même monstre peut donc changer de kit en changeant d’aura. Le serveur de Colisée garde la responsabilité des compétences et des coups.
 
-**[Copier le prompt pour l’agent connecté à Studio](../../prompts/COLISEE_AURAS_ATTAQUES.md)** · [Télécharger la version v4](https://github.com/Prolyval/agent-ia-fable-5/releases/tag/three-live-colisee-v4.0.0)
+**[Copier le prompt pour l’agent connecté à Studio](../../prompts/COLISEE_AURAS_ATTAQUES.md)** · [Télécharger la version v5](https://github.com/Prolyval/agent-ia-fable-5/releases/tag/three-live-colisee-v5.0.0)
+
+[Guide v5](Guide-Three-Live-v5.md) · [Sources du convertisseur et des lecteurs](src) · [Mesures par sort](Mesures-Three-Live-v5.json)
 
 ## Choisir le bon fichier
 
 | Besoin | Fichier |
 | --- | --- |
-| Mettre à jour le plugin local dans Studio | [Three-Live-Auras-et-Attaques-v4.rbxm](https://github.com/Prolyval/agent-ia-fable-5/releases/download/three-live-colisee-v4.0.0/Three-Live-Auras-et-Attaques-v4.rbxm) |
-| Intégrer les données compilées dans Colisée via Studio ou MCP | [Colisee-10-auras-et-10-attaques-v4.rbxm](https://github.com/Prolyval/agent-ia-fable-5/releases/download/three-live-colisee-v4.0.0/Colisee-10-auras-et-10-attaques-v4.rbxm) |
-| Essayer les attaques sur une scène R15 indépendante | [R15-Dix-Attaques-v4.rbxl](https://github.com/Prolyval/agent-ia-fable-5/releases/download/three-live-colisee-v4.0.0/R15-Dix-Attaques-v4.rbxl) |
-| Recompiler après avoir modifié les sources Three.js | [Convertisseur Windows](https://github.com/Prolyval/agent-ia-fable-5/releases/download/three-live-colisee-v4.0.0/Convertisseur-Three-Live-Attaques-v4.zip) |
+| Mettre à jour le plugin local dans Studio | [Three-Live-Auras-et-Attaques-v5.rbxm](https://github.com/Prolyval/agent-ia-fable-5/releases/download/three-live-colisee-v5.0.0/Three-Live-Auras-et-Attaques-v5.rbxm) |
+| Intégrer les données compilées dans Colisée via Studio ou MCP | [Colisee-10-auras-et-10-attaques-v5.rbxm](https://github.com/Prolyval/agent-ia-fable-5/releases/download/three-live-colisee-v5.0.0/Colisee-10-auras-et-10-attaques-v5.rbxm) |
+| Jouer les dix auras et leurs attaques sur un R15 | [R15-Auras-et-Attaques-v5.rbxl](https://github.com/Prolyval/agent-ia-fable-5/releases/download/three-live-colisee-v5.0.0/R15-Auras-et-Attaques-v5.rbxl) |
+| Recompiler après avoir modifié les sources Three.js | [Convertisseur Windows](https://github.com/Prolyval/agent-ia-fable-5/releases/download/three-live-colisee-v5.0.0/Convertisseur-Three-Live-v5.zip) |
 
 Le pack d’intégration contient les deux lecteurs extraits du plugin et une table de correspondance. Ils sont prêts à jouer sans Node.js, Chrome ou serveur HTTP en jeu. Les quatre sorts dont Sakura relèvent du [plugin Playground HDR séparé](../three-live-playground/README.md).
 
 ## Installer ou mettre à jour
 
-1. **Plugin local.** Télécharger le premier fichier et l’installer dans `%LOCALAPPDATA%\Roblox\Plugins`. Si une ancienne copie enregistre déjà les barres Three Live Auras ou Attaques, identifier cette copie et la sauvegarder hors du dossier des plugins avant de la remplacer. Conserver les autres plugins, dont Playground HDR. Studio charge le fichier local au prochain démarrage. Avec une session MCP masquée déjà ouverte, intégrer directement le pack dans la place courante et laisser la session tourner.
+1. **Plugin local.** Télécharger le premier fichier et l’installer dans `%LOCALAPPDATA%\Roblox\Plugins`. Si une ancienne copie enregistre déjà les barres Three Live Auras ou Attaques, identifier cette copie et la sauvegarder hors du dossier des plugins avant de la remplacer. Conserver les autres plugins, dont Playground HDR. Studio charge le fichier local au prochain démarrage. Avec une session MCP déjà ouverte, intégrer directement le pack dans la place courante et laisser la session tourner.
 2. **Place du jeu.** En mode édition, importer le deuxième fichier comme modèle local dans un dossier de préparation. Sa racine est `ThreeLiveColisee`. Dans `ReplicatedStorage`, placer **une seule copie** de ses enfants `ThreeLiveAuras`, `ThreeLiveStrikes` et `ThreeLiveKitParRang`. Garder les enfants de chaque module ensemble. Comparer les attributs de build avant de remplacer une ancienne copie. Préserver les adaptateurs de monstres et de combat propres à Colisée. Si un module a été personnalisé, comparer son code avant toute substitution.
-3. **Vérification.** Le catalogue des auras a `ThreeLiveBuild = ceacbef3723c604d4578` et contient `T1` à `T10`. Le catalogue des attaques a `ThreeLiveStrikeBuild = a70d401ffdd06609de8b88f6948d8aecac8a6790639584c732ba2e56e36f0579` et `require(ThreeLiveStrikes).List()` renvoie dix clés. Chaque kit possède `Config`, `wrap` et `impact`. Les émissions de particules sont décrites dans `Config` et jouées par `Trails` avec les silhouettes de `Masks`. [Empreintes des fichiers](https://github.com/Prolyval/agent-ia-fable-5/releases/download/three-live-colisee-v4.0.0/SHA256SUMS.txt)
-4. **Essai des boutons.** Sur une place d’essai, sélectionner un R15 puis une aura dans **Three Live · Auras v3**. Le plugin combiné conserve ce nom de barre. Dans **Three Live · Attaques**, utiliser **Importer les attaques**, puis **Tester une attaque**. Le bouton d’import conserve un catalogue d’attaques existant de schéma 1, même ancien. Pour mettre à jour une place déjà équipée, utiliser l’étape 2. Le branchement aux combats de Colisée se fait avec les modules, indépendamment du sélecteur clavier de la démo.
+3. **Vérification.** Le catalogue des auras a `ThreeLiveBuild = 06208ece130d00dc9ebc` et contient `T1` à `T10`. Le catalogue des attaques a `ThreeLiveStrikeBuild = ee3d550aa38bf34bc5f8df64380af03a3e411050f55ba3e02a0f41510c820176` et `require(ThreeLiveStrikes).List()` renvoie dix clés. Chaque kit possède `Config`, `wrap` et `impact`. Les émissions de particules sont décrites dans `Config` et jouées par `Trails` avec les silhouettes de `Masks`. [Empreintes des fichiers](https://github.com/Prolyval/agent-ia-fable-5/releases/download/three-live-colisee-v5.0.0/SHA256SUMS.txt)
+4. **Essai des boutons.** Sur une place d’essai, sélectionner un R15 puis une aura dans **Three Live · Auras v3**. Le plugin combiné conserve ce nom de barre. Dans **Three Live · Attaques**, utiliser **Importer les attaques**, puis **Tester une attaque**. Le bouton installe le catalogue v5 de schéma 2. Lors du remplacement d’un catalogue reconnu, le plugin garde l’ancienne copie dans `ServerStorage.ThreeLiveVersionsPrecedentes`. Le branchement aux combats de Colisée se fait avec les modules, indépendamment du sélecteur clavier de la démo.
 
-### Importer via MCP avec Studio masqué
+### Importer via MCP
 
 Depuis la racine d’une copie locale du dépôt, ces commandes téléchargent les deux fichiers de Colisée et mettent uniquement le pack à disposition de Studio sur la machine. Le serveur requiert Node.js et vérifie le SHA-256 du pack avant de l’ouvrir.
 
 ```powershell
-gh release download three-live-colisee-v4.0.0 --repo Prolyval/agent-ia-fable-5 --pattern "Colisee-10-auras-et-10-attaques-v4.rbxm" --pattern "Three-Live-Auras-et-Attaques-v4.rbxm" --dir .\livraison-colisee
-node .\roblox\colisee\servir-pack.mjs .\livraison-colisee\Colisee-10-auras-et-10-attaques-v4.rbxm
+gh release download three-live-colisee-v5.0.0 --repo Prolyval/agent-ia-fable-5 --pattern "Colisee-10-auras-et-10-attaques-v5.rbxm" --pattern "Three-Live-Auras-et-Attaques-v5.rbxm" --dir .\livraison-colisee
+node .\roblox\colisee\servir-pack.mjs .\livraison-colisee\Colisee-10-auras-et-10-attaques-v5.rbxm
 ```
 
 Garder le processus local ouvert pendant le transfert. L’agent lit le fichier [preparer-import.luau](preparer-import.luau) et passe son contenu à `execute_luau` du MCP Studio, avec le bon `studio_id` et `datamodel_type = "Edit"`. Le script restaure le réglage HTTP après le transfert et renvoie `ServerStorage.ThreeLiveColisee`. Fermer ensuite le serveur local et effectuer la comparaison des modules de l’étape 2 avant de les installer dans `ReplicatedStorage`. Après validation, retirer le dossier de préparation devenu inutile.
@@ -59,7 +61,7 @@ lecteur.equip(rang)
 -- Au retrait de l’aura ou à la disparition du porteur, appeler lecteur.clear().
 ```
 
-Le lecteur fourni cherche `HumanoidRootPart` et mesure les pièces du corps R15. Le contrôleur de démonstration cible un seul rig. Pour les monstres personnalisés, réutiliser l’adaptateur de Colisée ou adapter uniquement l’ancrage, la hauteur du corps, le niveau des pieds et le parent visuel. Mesurer le corps avant de lui ajouter l’aura. Utiliser un lecteur par porteur et exclure les objets du VFX des contours de combat et des mesures du monstre. [Code du lecteur d’auras](../three-live-auras/Runtime.luau)
+Le lecteur fourni cherche `HumanoidRootPart` et mesure les pièces du corps R15. Le contrôleur de démonstration cible un seul rig. Avec un autre squelette, passer `{root = ancrage, scale = echelle, footOffset = hauteurDesPieds}` au lecteur. Le second argument facultatif de `equip` accepte une heure de départ serveur partagée. Pour les monstres personnalisés, réutiliser l’adaptateur de Colisée ou adapter uniquement l’ancrage, la hauteur du corps, le niveau des pieds et le parent visuel. Mesurer le corps avant de lui ajouter l’aura. Utiliser un lecteur par porteur et exclure les objets du VFX des contours de combat et des mesures du monstre. [Code du lecteur d’auras](src/Runtime.luau)
 
 ```luau
 -- Ces lignes correspondent à des événements DISTINCTS du combat.

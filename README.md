@@ -1,6 +1,6 @@
 # agent-ia-fable-5
 
-**Roblox Studio · Colisée** — Pour équiper les monstres avec les dix auras et jouer les particules de leur aura sur leurs compétences, commence ici. [Guide d’installation](roblox/colisee/README.md) · [Prompt à copier pour l’agent Studio](prompts/COLISEE_AURAS_ATTAQUES.md) · [Téléchargements v4](https://github.com/Prolyval/agent-ia-fable-5/releases/tag/three-live-colisee-v4.0.0)
+**Roblox Studio · Colisée** — Pour équiper les monstres avec les dix auras et jouer les particules de leur aura sur leurs compétences, commence ici. [Guide d’installation](roblox/colisee/README.md) · [Prompt à copier pour l’agent Studio](prompts/COLISEE_AURAS_ATTAQUES.md) · [Téléchargements v5](https://github.com/Prolyval/agent-ia-fable-5/releases/tag/three-live-colisee-v5.0.0)
 
 Pack public et safe pour piloter Fable 5 / Claude Code en mode research desk crypto.
 

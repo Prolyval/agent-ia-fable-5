@@ -19,20 +19,28 @@ local function samplePos(frame,n)
  return Vector3.new(buffer.readi16(frame,n),buffer.readi16(frame,n+2),buffer.readi16(frame,n+4))/256
 end
 local function rgb(frame,n)
- return Color3.fromRGB(buffer.readu8(frame,n+6),buffer.readu8(frame,n+7),buffer.readu8(frame,n+8))
+ return Color3.fromRGB(buffer.readu8(frame,n),buffer.readu8(frame,n+1),buffer.readu8(frame,n+2))
 end
 local function clip(folder,keep)
  local info=Http:JSONDecode(buffer.tostring(blob(folder.Topology)))
+ assert(info.layout==nil or info.layout==2,"Disposition des poses inconnue")
+ local stride=if info.layout==2 then 6 else 10
  local model=keep(Instance.new("Model"));model.Name=folder.Name
  local meshes,parts,stream={}, {}, {}
- local first=blob(folder["1"])
+ local first=blob(folder["0"])
  for _,batch in info.batches do
   local m=keep(assert(Assets:CreateEditableMesh(),"Budget EditableMesh épuisé"))
-  local verts,colors=table.create(batch.count),table.create(batch.count)
+  local colorCount=batch.colorCount or batch.count
+  local colorStart=if info.layout==2 then info.count*6+batch.colorStart*4 else batch.start*10+6
+  local colorStride=if info.layout==2 then 4 else 10
+  local verts,colors=table.create(batch.count),table.create(colorCount)
+  for i=1,colorCount do
+   local n=colorStart+(i-1)*colorStride
+   colors[i]=m:AddColor(rgb(first,n),buffer.readu8(first,n+3)/255)
+  end
   for i=1,batch.count do
-   local n=(batch.start+i-1)*10
+   local n=(batch.start+i-1)*stride
    verts[i]=m:AddVertex(samplePos(first,n))
-   colors[i]=m:AddColor(rgb(first,n),buffer.readu8(first,n+9)/255)
    if i%2500==0 then task.wait() end
   end
   -- Fixed symmetric bounds keep moving vertices centred on the projectile at every pose.
@@ -42,7 +50,11 @@ local function clip(folder,keep)
   local faces=batch.faces
   for i=1,#faces,3 do
    local a,b,c=faces[i],faces[i+1],faces[i+2]
-   if a~=b and b~=c and a~=c then m:SetFaceColors(m:AddTriangle(verts[a],verts[b],verts[c]),{colors[a],colors[b],colors[c]}) end
+   if a~=b and b~=c and a~=c then
+    local face=m:AddTriangle(verts[a],verts[b],verts[c])
+    if batch.colorRefs then a,b,c=batch.colorRefs[a],batch.colorRefs[b],batch.colorRefs[c] end
+    m:SetFaceColors(face,{colors[a],colors[b],colors[c]})
+   end
    if i%9000==1 and i>1 then task.wait() end
   end
   -- The topology never changes in play. Release the expandable builder before the next batch.
@@ -51,9 +63,12 @@ local function clip(folder,keep)
   local p=keep(Assets:CreateMeshPartAsync(Content.fromObject(m),{CollisionFidelity=Enum.CollisionFidelity.Box}))
   p.Color=Color3.new(1,1,1);p.Material=if batch.add then Enum.Material.Neon else Enum.Material.SmoothPlastic
   p.Anchored=true;p.CanCollide=false;p.CanTouch=false;p.CanQuery=false;p.CastShadow=false;p.DoubleSided=true;p.Parent=model
-  table.insert(meshes,{m=m,verts=verts,colors=colors,start=batch.start,centers=batch.centers});table.insert(parts,{part=p,size=p.Size})
+  local billboards={}
+  for i,center in batch.centers do if center~=0 then table.insert(billboards,i) end end
+  table.insert(meshes,{m=m,verts=verts,colors=colors,start=batch.start,centers=batch.centers,billboards=billboards,
+   colorStart=colorStart,colorStride=colorStride});table.insert(parts,{part=p,size=p.Size})
  end
- local prev=first;local last=1;local lastRight,lastUp
+ local prev=first;local last=0;local lastRight,lastUp
  local referenceRight=Vector3.new(unpack(info.right));local referenceUp=Vector3.new(unpack(info.up))
  local function draw(t,cf,scale,parent)
   local idx=math.clamp(math.floor(t/info.duration*info.intervals+.5),0,info.intervals)
@@ -65,16 +80,27 @@ local function clip(folder,keep)
    local frame=if idx==last then prev else stream[idx]
    if not frame then frame=blob(folder[tostring(idx)]);table.clear(stream);stream[idx]=frame end
    for _,b in meshes do
-    for i,vid in b.verts do
-     local n=(b.start+i-1)*10
+    local poseChanged=idx~=last
+    local indices=if poseChanged then b.verts else b.billboards
+    for k,item in indices do
+     local i=if poseChanged then k else item
+     local vid=b.verts[i]
+     local n=(b.start+i-1)*stride
      local center=b.centers[i]
      if center~=0 then
-      local pivot=samplePos(frame,(b.start+center-1)*10)
+      local pivot=samplePos(frame,(b.start+center-1)*stride)
       local delta=samplePos(frame,n)-pivot
       b.m:SetPosition(vid,pivot+right*delta:Dot(referenceRight)+up*delta:Dot(referenceUp))
      elseif buffer.readu32(frame,n)~=buffer.readu32(prev,n) or buffer.readu16(frame,n+4)~=buffer.readu16(prev,n+4) then b.m:SetPosition(vid,samplePos(frame,n)) end
-     if buffer.readu32(frame,n+6)~=buffer.readu32(prev,n+6) then
-      b.m:SetColor(b.colors[i],rgb(frame,n));b.m:SetColorAlpha(b.colors[i],buffer.readu8(frame,n+9)/255)
+    end
+    if poseChanged then
+     for i,id in b.colors do
+      local n=b.colorStart+(i-1)*b.colorStride
+      local value,old=buffer.readu32(frame,n),buffer.readu32(prev,n)
+      if value~=old then
+       if bit32.band(value,0xffffff)~=bit32.band(old,0xffffff) then b.m:SetColor(id,rgb(frame,n)) end
+       if bit32.rshift(value,24)~=bit32.rshift(old,24) then b.m:SetColorAlpha(id,bit32.rshift(value,24)/255) end
+      end
      end
     end
    end
@@ -85,6 +111,25 @@ local function clip(folder,keep)
   return idx+1
  end
  return {draw=draw,hide=function()model.Parent=nil end,duration=info.duration}
+end
+-- Find the first key strictly after the cursor, including when seeking back.
+local function upperBound(rows,cursor)
+ local lo,hi=1,#rows+1
+ while lo<hi do
+  local mid=math.floor((lo+hi)/2)
+  if rows[mid][1]<=cursor then lo=mid+1 else hi=mid end
+ end
+ return lo
+end
+local function sampleLight(track,age)
+ local keys=track.keys
+ local cursor=math.clamp(age/track.duration,0,1)*track.intervals
+ local n=upperBound(keys,cursor)
+ local a,b=keys[math.max(1,n-1)],keys[math.min(n,#keys)]
+ local u=if a==b then 0 else (cursor-a[1])/(b[1]-a[1])
+ return a[2]+(b[2]-a[2])*u,a[3]+(b[3]-a[3])*u,
+  Color3.fromHex(a[4]):Lerp(Color3.fromHex(b[4]),u),
+  Vector3.new(a[5],a[6],a[7]):Lerp(Vector3.new(b[5],b[6],b[7]),u)
 end
 function M.List()
  local keys={}
@@ -123,25 +168,33 @@ function M.Prepare(id,scale)
   local trails=Trails(script,kit,container,decode)
   local lamp=keep(Instance.new("Part"));lamp.Name="Lumière";lamp.Anchored=true;lamp.CanQuery=false;lamp.CanTouch=false;lamp.CanCollide=false;lamp.CastShadow=false;lamp.Transparency=1;lamp.Size=Vector3.one*.01;lamp.Parent=container
   local light=Instance.new("PointLight");light.Parent=lamp
-  local phase="ready";local start=0;local origin,previous;local elapsed=0
+  local phase="ready";local start=0;local origin,previous,lastPose,contactPose;local elapsed=0
+  local turn=CFrame.Angles(0,math.pi,0)
+  local arrival=kit.timing.CHARGE+kit.timing.FLIGHT
   local function emit(rows,pos,now)for _,row in rows do trails.emit(row,pos,now,scale) end end
-  local function update()
+  local function update(atTime)
    if dead or phase=="ready" then return end
-   local now=os.clock();local age=now-start;local pose=readPose(origin)
+   local now=atTime or os.clock();local age=now-start;local pose=readPose(origin)
    if not pose then destroy();return end
-   local idx;local hit=phase=="hit"
+   local idx,sample;local hit=phase=="hit"
    if hit then
+    if contactPose and age<wrap.duration-arrival then
+     wrap.draw(arrival+age,contactPose*turn,scale,container)
+    else wrap.hide() end
     if age<impact.duration then idx=impact.draw(age,pose,scale,container) else impact.hide() end
    else
-    local sample
+    lastPose=pose
     if phase=="charge" then sample=math.min(age,kit.timing.CHARGE)
     else
      local flight=kit.timing.FLIGHT
      sample=kit.timing.CHARGE+(if age<=flight then age else age%flight)
      local lo=math.max(elapsed,age-math.max(2,flight))
      for cycle=math.floor(lo/flight),math.floor(age/flight) do
-      for _,row in kit.emission.flight do
+      local rows=kit.emission.flight
+      for i=upperBound(rows,lo-cycle*flight),#rows do
+       local row=rows[i]
        local t=cycle*flight+row[1]
+       if t>age then break end
        if t>lo and t<=age then
         local u=math.clamp((t-elapsed)/math.max(age-elapsed,.00001),0,1)
         trails.emit(row,previous:Lerp(pose.Position,u),start+t,scale)
@@ -150,12 +203,20 @@ function M.Prepare(id,scale)
      end
     end
     -- The source faces local +Z, Roblox projectiles point down local -Z.
-    idx=wrap.draw(sample,pose*CFrame.Angles(0,math.pi,0),scale,container)
+    idx=wrap.draw(sample,pose*turn,scale,container)
    end
-   lamp.CFrame=pose
-   local l=idx and kit.phases[if hit then "impact" else "wrap"].light[idx]
-   light.Enabled=l~=nil
-   if l then light.Color=Color3.fromHex(l[3]);light.Range=math.clamp(l[2]*scale,0,60);light.Brightness=l[1] end
+   local channel=if hit then "impact" else "wrap"
+   local track=kit.lightTracks and kit.lightTracks[channel]
+   light.Enabled=idx~=nil
+   if idx and track then
+    local power,range,color,offset=sampleLight(track,if hit then age else sample)
+    lamp.CFrame=pose*CFrame.new(offset*scale)
+    light.Color=color;light.Range=math.clamp(range*scale,0,60);light.Brightness=power
+   elseif idx then
+    local l=kit.phases[channel].light[idx]
+    lamp.CFrame=pose;light.Enabled=l~=nil
+    if l then light.Color=Color3.fromHex(l[3]);light.Range=math.clamp(l[2]*scale,0,60);light.Brightness=l[1] end
+   end
    local remaining=trails.step(now);elapsed=age;previous=pose.Position
    if hit and age>=impact.duration and remaining==0 then destroy() end
   end
@@ -170,15 +231,19 @@ function M.Prepare(id,scale)
    end) end
    return cf
   end
-  function handle:Charge(where)assert(phase=="ready","Charge déjà commencée");begin("charge",where);update() end
+  function handle:Charge(where)assert(phase=="ready","Charge déjà commencée");begin("charge",where);update(start) end
   function handle:Launch(projectile)
    assert(phase=="ready" or phase=="charge","Lancement déjà traité")
-   local cf=begin("flight",projectile);emit(kit.emission.launch,cf.Position,start);update()
+   local cf=begin("flight",projectile);emit(kit.emission.launch,cf.Position,start);update(start)
   end
   function handle:Hit(position,ground)
    if dead or phase=="hit" then return end
    local cf=assert(readPose(position),"Point de contact absent")
-   wrap.hide();begin("hit",readPose(ground) or CFrame.new(cf.Position));emit(kit.emission.hit,cf.Position,start);update()
+   if phase=="flight" then
+    local last=readPose(origin) or lastPose
+    contactPose=CFrame.new(cf.Position)*last.Rotation
+   end
+   begin("hit",readPose(ground) or CFrame.new(cf.Position));emit(kit.emission.hit,cf.Position,start);update(start)
   end
   function handle:Destroy()destroy() end
   function handle:IsAlive()return not dead end
@@ -188,3 +253,4 @@ function M.Prepare(id,scale)
  return result
 end
 return M
+

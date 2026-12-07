@@ -64,3 +64,4 @@ return function(module,kit,container,decode)
  end
  return {emit=emit,step=step}
 end
+

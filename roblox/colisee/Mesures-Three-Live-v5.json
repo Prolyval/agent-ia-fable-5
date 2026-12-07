@@ -1,0 +1,689 @@
+{
+  "clips": [
+    {
+      "id": "crescentStrike",
+      "phase": "wrap",
+      "intervals": [
+        25,
+        50,
+        101
+      ],
+      "samples": 583168,
+      "rmsPosition": [
+        0.040968945226839894,
+        0.01888051152643907
+      ],
+      "rmsAlpha": [
+        6.067313450994659,
+        3.29893289649805
+      ]
+    },
+    {
+      "id": "crescentStrike",
+      "phase": "impact",
+      "intervals": [
+        53,
+        106,
+        213
+      ],
+      "samples": 67985,
+      "rmsPosition": [
+        0.003362323214987876,
+        0.00220267891735154
+      ],
+      "rmsAlpha": [
+        11.514039765252665,
+        9.046966272459242
+      ]
+    },
+    {
+      "id": "crownStrike",
+      "phase": "wrap",
+      "intervals": [
+        25,
+        50,
+        101
+      ],
+      "samples": 546986,
+      "rmsPosition": [
+        0.021674217350540596,
+        0.010828666424413307
+      ],
+      "rmsAlpha": [
+        8.636059889966148,
+        5.13680493364716
+      ]
+    },
+    {
+      "id": "crownStrike",
+      "phase": "impact",
+      "intervals": [
+        53,
+        106,
+        213
+      ],
+      "samples": 522757,
+      "rmsPosition": [
+        0.0678283675291022,
+        0.03665196687895943
+      ],
+      "rmsAlpha": [
+        1.2505280019302636,
+        0.7803440576355167
+      ]
+    },
+    {
+      "id": "cycloneStrike",
+      "phase": "wrap",
+      "intervals": [
+        25,
+        50,
+        101
+      ],
+      "samples": 256701,
+      "rmsPosition": [
+        0.049270397247662995,
+        0.02419883261338192
+      ],
+      "rmsAlpha": [
+        15.475900122410115,
+        10.043886193352554
+      ]
+    },
+    {
+      "id": "cycloneStrike",
+      "phase": "impact",
+      "intervals": [
+        53,
+        106,
+        213
+      ],
+      "samples": 583672,
+      "rmsPosition": [
+        0.08547769962760327,
+        0.04266893122545638
+      ],
+      "rmsAlpha": [
+        12.048793698849904,
+        8.585375172581946
+      ]
+    },
+    {
+      "id": "eclipseStrike",
+      "phase": "wrap",
+      "intervals": [
+        25,
+        50,
+        101
+      ],
+      "samples": 600859,
+      "rmsPosition": [
+        0.015416948668882184,
+        0.007975390451611861
+      ],
+      "rmsAlpha": [
+        17.386582810129873,
+        11.369314661964511
+      ]
+    },
+    {
+      "id": "eclipseStrike",
+      "phase": "impact",
+      "intervals": [
+        53,
+        106,
+        213
+      ],
+      "samples": 663001,
+      "rmsPosition": [
+        0.03070039465759899,
+        0.015536897948043096
+      ],
+      "rmsAlpha": [
+        16.654366832405668,
+        12.691702490114102
+      ]
+    },
+    {
+      "id": "ivoryStrike",
+      "phase": "wrap",
+      "intervals": [
+        25,
+        50,
+        101
+      ],
+      "samples": 597030,
+      "rmsPosition": [
+        0.02289519647375734,
+        0.010838628083457577
+      ],
+      "rmsAlpha": [
+        1.8623992307222723,
+        0.9986742296199612
+      ]
+    },
+    {
+      "id": "ivoryStrike",
+      "phase": "impact",
+      "intervals": [
+        53,
+        106,
+        213
+      ],
+      "samples": 1293889,
+      "rmsPosition": [
+        0.03381556752117845,
+        0.018874676915844622
+      ],
+      "rmsAlpha": [
+        2.5527730396151864,
+        1.8104156862001113
+      ]
+    },
+    {
+      "id": "jadeStrike",
+      "phase": "wrap",
+      "intervals": [
+        25,
+        50,
+        101
+      ],
+      "samples": 679511,
+      "rmsPosition": [
+        0.019770795331959554,
+        0.00948557605505712
+      ],
+      "rmsAlpha": [
+        1.9609790545416788,
+        1.045269649874688
+      ]
+    },
+    {
+      "id": "jadeStrike",
+      "phase": "impact",
+      "intervals": [
+        53,
+        106,
+        213
+      ],
+      "samples": 2108456,
+      "rmsPosition": [
+        0.06255431749086877,
+        0.03444411452853452
+      ],
+      "rmsAlpha": [
+        1.487690920206866,
+        1.1208499513419636
+      ]
+    },
+    {
+      "id": "nebulaStrike",
+      "phase": "wrap",
+      "intervals": [
+        25,
+        50,
+        101
+      ],
+      "samples": 57163,
+      "rmsPosition": [
+        0.02883795000851715,
+        0.012908368883785765
+      ],
+      "rmsAlpha": [
+        9.779685634338405,
+        5.384505316519798
+      ]
+    },
+    {
+      "id": "nebulaStrike",
+      "phase": "impact",
+      "intervals": [
+        53,
+        106,
+        213
+      ],
+      "samples": 49430,
+      "rmsPosition": [
+        0.013824195604593293,
+        0.007052046957203617
+      ],
+      "rmsAlpha": [
+        15.347568062660388,
+        11.254800041462113
+      ]
+    },
+    {
+      "id": "rootsStrike",
+      "phase": "wrap",
+      "intervals": [
+        25,
+        50,
+        101
+      ],
+      "samples": 132566,
+      "rmsPosition": [
+        0.031096924393844882,
+        0.014947712536324124
+      ],
+      "rmsAlpha": [
+        12.318992546377059,
+        6.731629773000839
+      ]
+    },
+    {
+      "id": "rootsStrike",
+      "phase": "impact",
+      "intervals": [
+        53,
+        106,
+        213
+      ],
+      "samples": 3184172,
+      "rmsPosition": [
+        0,
+        0
+      ],
+      "rmsAlpha": [
+        25.08803415536074,
+        17.884325280888714
+      ]
+    },
+    {
+      "id": "ruinStrike",
+      "phase": "wrap",
+      "intervals": [
+        25,
+        50,
+        101
+      ],
+      "samples": 994333,
+      "rmsPosition": [
+        0.02082215367362561,
+        0.010343349025747925
+      ],
+      "rmsAlpha": [
+        5.2990795183014425,
+        3.3219208662693984
+      ]
+    },
+    {
+      "id": "ruinStrike",
+      "phase": "impact",
+      "intervals": [
+        53,
+        106,
+        213
+      ],
+      "samples": 1414745,
+      "rmsPosition": [
+        0.06076230974476072,
+        0.032239378381872075
+      ],
+      "rmsAlpha": [
+        6.26848113845752,
+        4.300431393932272
+      ]
+    },
+    {
+      "id": "stormStrike",
+      "phase": "wrap",
+      "intervals": [
+        25,
+        74,
+        386
+      ],
+      "samples": 1068165,
+      "rmsPosition": [
+        0.08611208140513678,
+        0.04592037746597319
+      ],
+      "rmsAlpha": [
+        10.148131437460766,
+        3.2621006629736735
+      ]
+    },
+    {
+      "id": "stormStrike",
+      "phase": "impact",
+      "intervals": [
+        53,
+        528,
+        831
+      ],
+      "samples": 423455,
+      "rmsPosition": [
+        0.4042150468859384,
+        0.15465539213431564
+      ],
+      "rmsAlpha": [
+        11.058352890389264,
+        4.872871561993524
+      ]
+    }
+  ],
+  "packedBytesChecked": 120768340,
+  "colorsV4Layout": 142474,
+  "colorsV5Layout": 64413,
+  "pointsCompared": 15828044,
+  "rmsPosition": [
+    0.08049392439711946,
+    0.03508056183960137
+  ],
+  "rmsAlpha": [
+    13.508504083765898,
+    9.334724987749652
+  ],
+  "studioPlay": [
+    {
+      "heartbeatP50": 16.974635422229767,
+      "materials": 30,
+      "preRender": 0,
+      "name": "Ailes de nÃ©buleuse",
+      "lampHeight": 0.6800000071525574,
+      "heartbeatP95": 21.04758657515049,
+      "heartbeats": 184,
+      "key": "nebulaStrike",
+      "rank": 8
+    },
+    {
+      "heartbeatP50": 17.90666952729225,
+      "materials": 18,
+      "preRender": 0,
+      "name": "Orage de saphir",
+      "lampHeight": 0.6800000071525574,
+      "heartbeatP95": 31.955264508724213,
+      "heartbeats": 153,
+      "key": "stormStrike",
+      "rank": 7
+    },
+    {
+      "heartbeatP50": 17.139587551355362,
+      "materials": 9,
+      "preRender": 0,
+      "name": "Croissant d'argent",
+      "lampHeight": 0.6800000071525574,
+      "heartbeatP95": 34.22681242227554,
+      "heartbeats": 163,
+      "key": "crescentStrike",
+      "rank": 1
+    },
+    {
+      "heartbeatP50": 20.264100283384323,
+      "materials": 19,
+      "preRender": 0,
+      "name": "Croix d'ivoire",
+      "lampHeight": 0.6800000071525574,
+      "heartbeatP95": 31.753499060869217,
+      "heartbeats": 141,
+      "key": "ivoryStrike",
+      "rank": 2
+    },
+    {
+      "heartbeatP50": 21.924540400505066,
+      "materials": 4,
+      "preRender": 0,
+      "name": "Sceau des ruines",
+      "lampHeight": 0.6800000071525574,
+      "heartbeatP95": 44.37791556119919,
+      "heartbeats": 128,
+      "key": "ruinStrike",
+      "rank": 3
+    },
+    {
+      "heartbeatP50": 16.885148361325264,
+      "materials": 46,
+      "preRender": 0,
+      "name": "Racines spectrales",
+      "lampHeight": 0.6800000071525574,
+      "heartbeatP95": 27.951139956712723,
+      "heartbeats": 158,
+      "key": "rootsStrike",
+      "rank": 4
+    },
+    {
+      "heartbeatP50": 21.04821614921093,
+      "materials": 5,
+      "preRender": 0,
+      "name": "Ã‰ventail de jade",
+      "lampHeight": 0.6800000071525574,
+      "heartbeatP95": 34.06769409775734,
+      "heartbeats": 127,
+      "key": "jadeStrike",
+      "rank": 5
+    },
+    {
+      "heartbeatP50": 17.123470082879066,
+      "materials": 6,
+      "preRender": 0,
+      "name": "Cyclone d'Ã©meraude",
+      "lampHeight": 0.6800000071525574,
+      "heartbeatP95": 24.022703990340233,
+      "heartbeats": 179,
+      "key": "cycloneStrike",
+      "rank": 6
+    },
+    {
+      "heartbeatP50": 17.104601487517357,
+      "materials": 52,
+      "preRender": 0,
+      "name": "Ã‰clipse du ColisÃ©e",
+      "lampHeight": 0.6800000071525574,
+      "heartbeatP95": 34.7210168838501,
+      "heartbeats": 162,
+      "key": "eclipseStrike",
+      "rank": 9
+    },
+    {
+      "heartbeatP50": 19.113676622509956,
+      "materials": 5,
+      "preRender": 0,
+      "name": "Couronne supernova",
+      "lampHeight": 0.6800000071525574,
+      "heartbeatP95": 36.59554943442345,
+      "heartbeats": 153,
+      "key": "crownStrike",
+      "rank": 10
+    }
+  ],
+  "studioEdition": {
+    "strikes": {
+      "1": {
+        "1": {
+          "id": "crescentStrike",
+          "prepare": 0.14015029999427497,
+          "tail": false,
+          "height": 0
+        },
+        "3": {
+          "id": "cycloneStrike",
+          "prepare": 0.8926860999781638,
+          "tail": false,
+          "height": 0
+        },
+        "2": {
+          "id": "crownStrike",
+          "prepare": 0.161060800019186,
+          "tail": false,
+          "height": 0
+        },
+        "5": {
+          "id": "ivoryStrike",
+          "prepare": 0.29672570002730936,
+          "tail": false,
+          "height": 0
+        },
+        "4": {
+          "id": "eclipseStrike",
+          "prepare": 1.0525786000071093,
+          "tail": false,
+          "height": 0
+        },
+        "7": {
+          "id": "nebulaStrike",
+          "prepare": 0.04396390001056716,
+          "tail": false,
+          "height": 0
+        },
+        "6": {
+          "id": "jadeStrike",
+          "prepare": 0.27607439999701455,
+          "tail": false,
+          "height": 0
+        },
+        "9": {
+          "id": "ruinStrike",
+          "prepare": 0.3335766000091098,
+          "tail": false,
+          "height": 0
+        },
+        "8": {
+          "id": "rootsStrike",
+          "prepare": 0.2338912999839522,
+          "tail": false,
+          "height": 0
+        },
+        "10": {
+          "id": "stormStrike",
+          "prepare": 0.04653089999919757,
+          "tail": false,
+          "height": 0
+        }
+      },
+      "2": {
+        "1": {
+          "id": "crescentStrike",
+          "prepare": 0.1432861000066623,
+          "tail": true,
+          "height": 0.8000001907348633
+        },
+        "3": {
+          "id": "cycloneStrike",
+          "prepare": 0.11165199999231845,
+          "tail": true,
+          "height": 0.8000001907348633
+        },
+        "2": {
+          "id": "crownStrike",
+          "prepare": 0.15802630002144724,
+          "tail": true,
+          "height": 0.8000001907348633
+        },
+        "5": {
+          "id": "ivoryStrike",
+          "prepare": 0.16686150000896305,
+          "tail": true,
+          "height": 0.8000001907348633
+        },
+        "4": {
+          "id": "eclipseStrike",
+          "prepare": 0.3342605999787338,
+          "tail": true,
+          "height": 0.8000001907348633
+        },
+        "7": {
+          "id": "nebulaStrike",
+          "prepare": 0.039728600007947534,
+          "tail": true,
+          "height": 0.8000001907348633
+        },
+        "6": {
+          "id": "jadeStrike",
+          "prepare": 0.23715850000735372,
+          "tail": true,
+          "height": 0.8000001907348633
+        },
+        "9": {
+          "id": "ruinStrike",
+          "prepare": 0.4282647999934852,
+          "tail": true,
+          "height": 0.8000001907348633
+        },
+        "8": {
+          "id": "rootsStrike",
+          "prepare": 0.2584076999919489,
+          "tail": true,
+          "height": 0.8000001907348633
+        },
+        "10": {
+          "id": "stormStrike",
+          "prepare": 0.15783590002683923,
+          "tail": true,
+          "height": 0.8000001907348633
+        }
+      }
+    },
+    "auras": {
+      "4/8": {
+        "timings": {
+          "1": {
+            "equip": 0.2655044000130147
+          },
+          "2": {
+            "equip": 0.48589360003825277
+          }
+        },
+        "maximumError": 1.980453362193657e-06,
+        "matched": 4
+      },
+      "custom": {
+        "offsetError": 0,
+        "coldBuilds": 33
+      },
+      "5/8": {
+        "timings": {
+          "1": {
+            "equip": 0.3063774000038393,
+            "reused": 0,
+            "built": 0
+          },
+          "2": {
+            "equip": 0.24210410000523552,
+            "reused": 0,
+            "built": 0
+          }
+        },
+        "maximumError": 1.980453362193657e-06,
+        "matched": 4
+      },
+      "4/5": {
+        "timings": {
+          "1": {
+            "equip": 1.988686400000006
+          },
+          "2": {
+            "equip": 16.48472439998295
+          }
+        },
+        "maximumError": 3.0157830224197824e-06,
+        "matched": 35
+      },
+      "5/5": {
+        "timings": {
+          "1": {
+            "equip": 2.0674212999874726,
+            "reused": 0,
+            "built": 33
+          },
+          "2": {
+            "equip": 1.3933151999954134,
+            "reused": 33,
+            "built": 0
+          }
+        },
+        "maximumError": 3.0157830224197824e-06,
+        "matched": 35
+      }
+    }
+  },
+  "unites": {
+    "rmsPosition": "distance quadratique moyenne (RMS) en unités du repère source, points visibles communs alpha >= 16/255",
+    "rmsAlpha": "RMS en niveaux de 0 à 255",
+    "packedBytesChecked": "octets XYZ + RGBA reconstitués à partir des pistes compactées et comparés à la capture GPU quantifiée",
+    "preRender": "aucune image présentée mesurable pendant ce test Studio en arrière-plan, les pas Heartbeat décrivent la simulation"
+  },
+  "versions": {
+    "pluginSHA256": "4ec6fea2213c960dec7e5f48cb9adcfd28baaac93268d6bb6000a6bc5fa131c4",
+    "catalogueAuras": "06208ece130d00dc9ebc",
+    "catalogueAttaques": "ee3d550aa38bf34bc5f8df64380af03a3e411050f55ba3e02a0f41510c820176"
+  }
+}

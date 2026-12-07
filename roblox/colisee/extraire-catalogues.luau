@@ -9,7 +9,7 @@ local folder = roblox.Instance.new("Folder")
 folder.Name = "ThreeLiveColisee"
 local auras = plugin.ThreeLiveAuras:Clone()
 local strikes = plugin.ThreeLiveStrikes:Clone()
-assert(auras:GetAttribute("ThreeLiveSchema") == 3 and strikes:GetAttribute("ThreeLiveStrikeSchema") == 1)
+assert(auras:GetAttribute("ThreeLiveSchema") == 3 and strikes:GetAttribute("ThreeLiveStrikeSchema") == 2)
 auras.Parent = folder
 strikes.Parent = folder
 local mapping = roblox.Instance.new("ModuleScript")

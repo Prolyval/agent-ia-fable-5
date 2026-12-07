@@ -1,0 +1,13 @@
+{
+  "name": "three-live-aura-converter",
+  "version": "5.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=23.8"
+  },
+  "dependencies": {
+    "acorn": "8.15.0",
+    "three": "0.185.1"
+  }
+}

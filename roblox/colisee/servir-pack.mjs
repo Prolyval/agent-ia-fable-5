@@ -3,13 +3,13 @@ import { createHash } from "node:crypto";
 import { createServer } from "node:http";
 
 const filename = process.argv[2];
-if (!filename) throw new Error("Indiquer le chemin du fichier Colisee-10-auras-et-10-attaques-v4.rbxm");
+if (!filename) throw new Error("Indiquer le chemin du fichier Colisee-10-auras-et-10-attaques-v5.rbxm");
 const pack = await readFile(filename);
 const digest = createHash("sha256").update(pack).digest("hex");
-if (digest !== "8275212a73bdeb158a35a57b16b101285264e29bdb0ca827ade8bb4863f73c49") {
-  throw new Error("Ce fichier ne correspond pas au pack Colisée de la release v4.0.0");
+if (digest !== "450d91e4e38dec9a6bed49183526df7eae6c6625c135a348a7b1f9eaf860d456") {
+  throw new Error("Ce fichier ne correspond pas au pack Colisée de la release v5.0.0");
 }
-const port = 49335;
+const port = 49337;
 const chunk = 320000;
 createServer((req, res) => {
   const reply = (code, value) => {

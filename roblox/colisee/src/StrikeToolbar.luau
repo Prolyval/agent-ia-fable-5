@@ -4,18 +4,14 @@ return function(plugin,embedded)
  local installButton=toolbar:CreateButton("ThreeLiveInstallStrikes","Installer les kits de compétence dans ReplicatedStorage","","Importer les attaques")
  local testButton=toolbar:CreateButton("ThreeLiveTestStrikes","Choisir un kit et le lancer depuis la sélection","","Tester une attaque")
  local active;local pending=0
- local function install()
-  local lib=store:FindFirstChild(embedded.Name)
-  if lib then assert(lib:IsA("ModuleScript") and lib:GetAttribute("ThreeLiveStrikeSchema")==1,"Nom déjà utilisé");return lib end
-  lib=embedded:Clone();lib.Parent=store;return lib
- end
- installButton.Click:Connect(install)
+ local install=require(script.Parent.InstallStrikes)
+ installButton.Click:Connect(function()install(embedded,true) end)
  local function stop()
   pending+=1;if active then active:Destroy();active=nil end
  end
  plugin.Unloading:Connect(stop)
  testButton.Click:Connect(function()
-  local lib=require(install())
+  local lib=require(install(embedded,false))
   local menu=plugin:CreatePluginMenu("ThreeLiveCastMenu","Compétences")
   local actions={}
   for _,id in lib.List() do actions[menu:AddNewAction("ThreeLiveCast_"..id,id)]=id end
@@ -38,3 +34,4 @@ return function(plugin,embedded)
   task.wait(cfg.timing.FLIGHT);if token==pending then h:Hit(finish) end
  end)
 end
+
